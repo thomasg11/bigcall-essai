@@ -264,6 +264,19 @@ def _numero(texte: str) -> int:
     return int(texte)
 
 
+# Identifiants d'exécution (`github.run_id`, 11 chiffres en 2026) et de dépôt (`github.repository_id`) :
+# des entiers 64 bits chez GitHub. Borne : 19 chiffres, la longueur de 2^63 − 1, et au plus 2^63 − 1.
+_IDENTIFIANT = re.compile(r"[1-9][0-9]{0,18}")
+IDENTIFIANT_MAX = 2 ** 63 - 1
+
+
+def _identifiant(texte: str) -> int:
+    if not _IDENTIFIANT.fullmatch(texte) or int(texte) > IDENTIFIANT_MAX:
+        raise argparse.ArgumentTypeError("identifiant GitHub invalide : entier positif de 1 à 19 chiffres, "
+                                         "sans signe, espace ni zéro de tête, au plus 2^63 − 1")
+    return int(texte)
+
+
 SOUS_COMMANDES = {
     "reperer": (reperer, {"pulls": Path, "sha": _sha, "depot": str, "branche": str, "sorties": Path}),
     "soumission": (soumission, {"pr": Path, "fichiers": Path, "commit": Path, "numero": _numero, "sha": _sha,
@@ -278,14 +291,15 @@ SOUS_COMMANDES = {
     "descendre": (descendre, {"arbre": Path, "attendu": _sha, "nom": _nom, "casse-libre": _oui,
                               "obligatoire": _oui, "rendre": str}),
     "ref": (ref, {"ref": Path, "branche": str}),
-    "filet-soi": (filet_soi, {"execution": Path, "courante": _numero, "id-depot": _numero, "depot": str}),
+    "filet-soi": (filet_soi, {"execution": Path, "courante": _identifiant, "id-depot": _identifiant,
+                              "depot": str}),
     "filet-fenetre": (filet_fenetre, {}),
     "filet-tranches": (filet_tranches, {"sonde": Path}),
     "filet-page": (filet_page, {"page": Path}),
-    "filet-candidats": (filet_candidats, {"executions": Path, "id-depot": _numero, "depot": str,
-                                          "courante": _numero}),
-    "en-attente": (en_attente, {"executions": Path, "pieces": Path, "id-depot": _numero, "depot": str,
-                                "courante": _numero}),
+    "filet-candidats": (filet_candidats, {"executions": Path, "id-depot": _identifiant, "depot": str,
+                                          "courante": _identifiant}),
+    "en-attente": (en_attente, {"executions": Path, "pieces": Path, "id-depot": _identifiant, "depot": str,
+                                "courante": _identifiant}),
     "rattacher": (rattacher, {"dossier": Path, "defi-arbre": Path, "defi-attendu": _sha, "compte-arbre": Path,
                               "compte-attendu": _sha, "principal": Path, "principal-attendu": _sha, "sha": _sha,
                               "defis": Path, "sortie": Path, "sorties": Path}),
