@@ -1,0 +1,23 @@
+# .github/workflows/essai-bac.yml — TEMPORAIRE, dépôt d'essai seulement
+name: essai-bac
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  bac:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5.1.0
+        with:
+          persist-credentials: false
+      - run: docker pull --quiet "$(python3 -m controle image)"
+      - name: Démarrage d'un conteneur (trois mesures)
+        run: for i in 1 2 3; do /usr/bin/time -p docker run --rm --network none "$(python3 -m controle image)" python -c 0; done
+      - run: python3 -m pip install --quiet pytest
+      - run: python3 -m pytest -q -m conteneur tests/test_bac_conteneur.py tests/test_bac_conteneur_hostiles.py
+      - name: Aucun conteneur ne reste
+        if: always()
+        run: docker ps -a
