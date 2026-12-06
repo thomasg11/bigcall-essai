@@ -245,8 +245,22 @@ def test_image_absente_faute_du_moteur():
 
 
 def test_options_refusees_par_docker_faute_du_moteur(monkeypatch):
-    """Un `docker run` qui n'aboutit pas (ici, une option inconnue) n'est pas une faute de la règle."""
+    """Un `docker run` qui n'aboutit pas (ici, une option inconnue) n'est pas une faute de la règle ;
+    la panne cite la sortie d'erreur de docker, qui dit pourquoi."""
     monkeypatch.setattr(bac_conteneur, "OPTIONS", (*bac_conteneur.OPTIONS, "--option-inconnue"))
-    with pytest.raises(RuntimeError, match="conteneur"):
+    with pytest.raises(RuntimeError, match="conteneur") as info:
         with BacConteneur(TEMOIN_JOUET):
             pytest.fail("aucune règle ne doit tourner")
+    assert "option-inconnue" in str(info.value)
+
+
+def test_runc_refuse_la_limite_cite_dans_la_panne(monkeypatch):
+    """Une limite de descripteurs trop basse pour l'initialisation du conteneur (le défaut vu sur les
+    machines de GitHub, reproduit ici avec 3) : panne du moteur, avec la cause dite par docker."""
+    options = tuple("nofile=3" if o == f"nofile={bac_conteneur.FICHIERS_DOCKER}" else o
+                    for o in bac_conteneur.OPTIONS)
+    monkeypatch.setattr(bac_conteneur, "OPTIONS", options)
+    with pytest.raises(RuntimeError, match="n'a pas démarré") as info:
+        with BacConteneur(TEMOIN_JOUET):
+            pytest.fail("aucune règle ne doit tourner")
+    assert "docker" in str(info.value).split("n'a pas démarré", 1)[1]

@@ -11,6 +11,7 @@ import time
 
 import pytest
 
+from moteur.bac import FICHIERS_MAX
 from tests.aides_conteneur import HOSTILES, RACINE, action_de, conteneurs_du_bac, rejet_de
 
 pytestmark = pytest.mark.conteneur
@@ -136,7 +137,7 @@ def test_appels_privilegies_refuses():
     assert rejet.raison == "la règle a échoué : PermissionError"
 
 
-# --- processus (--pids-limit), mémoire (--memory), descripteurs (--ulimit nofile) ---------------
+# --- processus (--pids-limit), mémoire (--memory), descripteurs (amorce) ----------------------
 
 def test_bombe_de_processus_bornee():
     """Attrape : le retrait de `--pids-limit` (les 200 créations réussiraient)."""
@@ -169,7 +170,25 @@ def test_memoire_2_go():
 
 
 def test_descripteurs_bornes():
+    """Attrape : l'abaissement de RLIMIT_NOFILE retiré de l'amorce (docker en donne `FICHIERS_DOCKER`)."""
     assert rejet_de(HOSTILES / "descripteurs.py", {"jour": 1}).raison == "la règle a échoué : OSError"
+
+
+def test_limite_de_descripteurs_vue_par_la_regle():
+    """La règle voit FICHIERS_MAX, souple et dure, et obtient des descripteurs jusqu'à FICHIERS_MAX - 1
+    exactement : ni la limite large de `docker run`, ni une limite plus basse que prévu."""
+    vu = action_de(HOSTILES / "limite_fichiers.py", {"jour": 1})
+    assert (vu["souple"], vu["dure"]) == (FICHIERS_MAX, FICHIERS_MAX)
+    assert vu["plus_haut"] == FICHIERS_MAX - 1
+    assert 0 < vu["obtenus"] < FICHIERS_MAX
+
+
+def test_limite_de_descripteurs_non_relevable():
+    """Sans capacité (CAP_SYS_RESOURCE retirée), la limite dure ne remonte pas, ni par setrlimit ni
+    par prlimit ; la souple ne dépasse pas la dure."""
+    vu = action_de(HOSTILES / "relever_limite.py", {"jour": 1})
+    assert vu == {"setrlimit_dure": "ValueError", "setrlimit_souple": "ValueError",
+                  "prlimit": "PermissionError", "limite": [FICHIERS_MAX, FICHIERS_MAX]}
 
 
 def test_processus_de_l_hote_invisible():

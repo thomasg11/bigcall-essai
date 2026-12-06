@@ -10,7 +10,8 @@ première question lève aussitôt `TempsEpuise` si elle est passée.
 
 À la sortie du bloc `with` (normale, exception, interruption, délai), le conteneur est tué par son
 nom (`docker kill`), supprimé, et son absence vérifiée. Toute faute de Docker (introuvable, muet,
-image absente, conteneur qui ne démarre pas) lève `RuntimeError`, jamais `Rejet`.
+image absente, conteneur qui ne démarre pas) lève `RuntimeError`, jamais `Rejet` ; un démarrage
+manqué cite le début de la sortie d'erreur de docker (`_cause_docker`), qui ne sort que dans cette panne.
 
 Le client `docker` peut tourner sur macOS (serveur Linux de Colima ou Docker Desktop) : c'est ce
 qui permet d'éprouver ce bac ailleurs que sous Linux. `moteur.bac` ne le choisit que sous Linux.
@@ -37,6 +38,14 @@ ETIQUETTE = "laboratoire-ouvert.bac"
 DELAI_DOCKER = 20.0      # secondes : toute commande `docker` (inspect, kill, rm, ps)
 DEMARRAGE_MAX = 30.0     # secondes : du lancement de `docker run` à l'annonce « prêt »
 PRET = b"pret\n"
+CITATION_MAX = 300       # caractères de la sortie d'erreur de docker cités dans une panne
+ATTENTE_CITATION = 2.0   # secondes : laisser `docker run` finir d'écrire sa cause avant de la lire
+# Limite de descripteurs donnée à `docker run`. runc l'applique AVANT d'initialiser le conteneur
+# (montage de /proc, masquage de chemins, sysctl) : avec FICHIERS_MAX (16), il lui manque des
+# descripteurs (refusé sur les machines de GitHub ; sur Colima, runc 1.3.5, il en faut au moins 16).
+# 1024 est la limite souple par défaut des processus Linux (systemd), sous laquelle runc tourne
+# d'ordinaire. La règle n'en profite jamais : l'amorce abaisse la limite à FICHIERS_MAX avant « prêt ».
+FICHIERS_DOCKER = 1024
 # Exigées par le plan (ligne `docker run` de la tâche 2), puis ajoutées après essai : pas de
 # segment IPC partagé, aucun journal du conteneur, aucun fichier « core », temps processeur borné,
 # nom de machine neutre, pas de `--init` (la règle est le processus 1 : sa mort tue tout le reste).
@@ -44,17 +53,23 @@ OPTIONS = (
     "--network", "none", "--read-only", "--cap-drop", "ALL",
     "--security-opt", "no-new-privileges", "--user", "65534:65534",
     "--pids-limit", "32", "--memory", "512m", "--memory-swap", "512m", "--cpus", "1",
-    "--ulimit", f"nofile={FICHIERS_MAX}", "--tmpfs", "/tmp:size=1m,noexec",
+    "--ulimit", f"nofile={FICHIERS_DOCKER}", "--tmpfs", "/tmp:size=1m,noexec",
     "--tmpfs", "/bac:size=1m,noexec,uid=65534,gid=65534,mode=0700", "-w", "/bac",
     "--ipc", "none", "--log-driver", "none", "--ulimit", "core=0",
     "--ulimit", f"cpu={CPU_MAX}", "--hostname", "bac", "--no-healthcheck",
     "--env", "PYTHONHASHSEED=0",
 )
-# Lancé par `python -I -S -B -c` : annonce « prêt » avant tout code de la règle, reçoit l'ouvrier
-# et la règle (longueur en octets puis contenu), les écrit dans /bac et exécute l'ouvrier comme
-# `python ouvrier.py regle.py`.
+# Lancé par `python -I -S -B -c`, avant tout code de la règle : branche la sortie d'erreur du
+# conteneur sur /dev/null (rien de la règle n'atteint celle du client `docker`, lue en cas de panne),
+# abaisse RLIMIT_NOFILE, souple et dure, à FICHIERS_MAX (sans CAP_SYS_RESOURCE, `--cap-drop ALL`, la
+# dure ne remonte plus), annonce « prêt », reçoit l'ouvrier et la règle (longueur en octets puis
+# contenu), les écrit dans /bac et exécute l'ouvrier comme `python ouvrier.py regle.py`.
 AMORCE = "\n".join((
-    "import os, runpy, sys",
+    "import os, resource, runpy, sys",
+    "vide = os.open('/dev/null', os.O_WRONLY)",
+    "os.dup2(vide, 2)",
+    "os.close(vide)",
+    f"resource.setrlimit(resource.RLIMIT_NOFILE, ({FICHIERS_MAX}, {FICHIERS_MAX}))",
     f"os.write(1, {PRET!r})",
     "entree = sys.stdin.buffer",
     "for nom in ('ouvrier.py', 'regle.py'):",
@@ -131,7 +146,7 @@ class BacConteneur(Dialogue):
         self._nettoye = False
         self._processus = subprocess.Popen(
             self._commande(), stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-            stderr=subprocess.DEVNULL, start_new_session=True, bufsize=0)
+            stderr=subprocess.PIPE, start_new_session=True, bufsize=0)
         os.set_blocking(self._processus.stdin.fileno(), False)
         fin = time.monotonic() + DEMARRAGE_MAX
         self._envoyer_charge(charge, fin)
@@ -145,14 +160,14 @@ class BacConteneur(Dialogue):
             while charge:
                 reste = fin - time.monotonic()
                 if reste <= 0 or not selecteur.select(reste):
-                    raise RuntimeError("le conteneur du bac n'a pas démarré à temps")
+                    raise self._panne("le conteneur du bac n'a pas démarré à temps")
                 try:
                     charge = charge[os.write(entree.fileno(), charge):]
                 except BlockingIOError:
                     continue
                 except OSError:
-                    raise RuntimeError("le conteneur du bac n'a pas démarré (refusé par "
-                                       "docker ?)") from None
+                    raise self._panne("le conteneur du bac n'a pas démarré (refusé par "
+                                      "docker ?)") from None
 
     def _attendre_pret(self, fin: float) -> None:
         """Lit l'annonce de l'amorceur ; ce qui la suit reste dans le tampon (réponse forgée)."""
@@ -162,14 +177,38 @@ class BacConteneur(Dialogue):
             while len(self._tampon) < len(PRET):
                 reste = fin - time.monotonic()
                 if reste <= 0 or not selecteur.select(reste):
-                    raise RuntimeError("le conteneur du bac n'a pas démarré à temps")
+                    raise self._panne("le conteneur du bac n'a pas démarré à temps")
                 morceau = os.read(sortie.fileno(), 65536)
                 if not morceau:
-                    raise RuntimeError("le conteneur du bac n'a pas démarré (refusé par docker ?)")
+                    raise self._panne("le conteneur du bac n'a pas démarré (refusé par docker ?)")
                 self._tampon += morceau
         if not self._tampon.startswith(PRET):
-            raise RuntimeError("le conteneur du bac n'a pas démarré correctement")
+            raise self._panne("le conteneur du bac n'a pas démarré correctement")
         self._tampon = self._tampon[len(PRET):]
+
+    def _panne(self, message: str) -> RuntimeError:
+        """Panne du démarrage (code 2 du moteur), avec la cause dite par docker si elle existe."""
+        cause = self._cause_docker()
+        return RuntimeError(f"{message} ; docker : {cause}" if cause else message)
+
+    def _cause_docker(self) -> str:
+        """Début de la sortie d'erreur du client `docker`, sur une ligne, borné à CITATION_MAX.
+
+        Lue seulement avant « prêt ». Rien de la règle ne peut y figurer, sur aucun chemin : l'amorce
+        branche la sortie d'erreur du conteneur sur /dev/null avant d'annoncer « prêt », et ne reçoit
+        la règle qu'après. N'y restent que docker, runc, et l'interpréteur avant ce branchement.
+        """
+        processus = self._processus
+        try:
+            processus.wait(timeout=ATTENTE_CITATION)
+        except subprocess.TimeoutExpired:
+            pass
+        try:
+            os.set_blocking(processus.stderr.fileno(), False)
+            brut = os.read(processus.stderr.fileno(), 4 * CITATION_MAX)
+        except OSError:  # rien à lire (BlockingIOError compris)
+            return ""
+        return " ".join(brut.decode("utf-8", "replace").split())[:CITATION_MAX]
 
     def __exit__(self, *exc) -> None:
         self._tuer()
@@ -193,7 +232,7 @@ class BacConteneur(Dialogue):
         if processus.poll() is None:
             processus.kill()
         processus.wait()
-        for flux in (processus.stdin, processus.stdout):
+        for flux in (processus.stdin, processus.stdout, processus.stderr):
             flux.close()
 
     def _exiger_disparu(self) -> None:

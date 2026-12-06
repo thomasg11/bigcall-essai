@@ -5,7 +5,8 @@
 Le bac copie ce fichier et la règle dans un dossier de travail neuf et l'y lance.
 
 Les limites (processeur, descripteurs, mémoire) sont posées par le bac avant `exec`, pour que le
-module natif `resource` reste hors du bac. L'ouvrier charge la règle par son chemin, puis répond
+module natif `resource` reste hors du bac (bac en conteneur : par `docker run` et par l'amorce,
+qui abaisse les descripteurs avant de charger cet ouvrier). L'ouvrier charge la règle par son chemin, puis répond
 jour après jour : une ligne JSON lue sur l'entrée (`{"etat": …}`), une ligne écrite sur un descripteur privé (`{"action": …}` ou
 `{"erreur": "TypeDeLException"}`). Seul le nom du type d'exception sort, jamais son message.
 Ce fichier n'importe rien du paquet `moteur` : il tourne en mode isolé, hors de tout chemin de projet.

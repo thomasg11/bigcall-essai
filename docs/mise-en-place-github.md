@@ -474,7 +474,7 @@ ci-dessous est à constater sur le dépôt d'essai.
 | Le robot pousse sur `registre` malgré son ruleset. | Après un verdict, un commit « registre : <defi> » sur la branche `registre`. |
 | La durée du jugement ne dépend pas de la règle. | Comparer la durée de l'étape « Jugement » pour une règle rejetée au public et une règle promue : 1 500 s toutes deux, à quelques secondes près. |
 | Le journal de `juger` ne dit rien des scénarios cachés. | Lire le journal entier d'un jugement : seulement des phrases fixes, les commandes et des `***` à la place des secrets. |
-| Le temps de démarrage d'un conteneur sur les machines x86 de GitHub. La règle soumise a 150 s (le quart du budget) pour jusqu'à 44 démarrages de conteneur : au-delà d'environ 3 s par démarrage, une règle honnête serait rejetée « épuisé » et l'essai compté. | Contrôle temporaire de la section 4 (« Les règles hostiles contre le bac ») : lire les trois temps `real` de l'étape « Démarrage d'un conteneur ». Au-dessus de 2 s : ne pas passer aux vraies graines, revoir le budget. |
+| Le temps de démarrage d'un conteneur sur les machines x86 de GitHub. La règle soumise a 150 s (le quart du budget) pour jusqu'à 44 démarrages de conteneur : au-delà d'environ 3 s par démarrage, une règle honnête serait rejetée « épuisé » et l'essai compté. | Contrôle temporaire de la section 4 (« Les règles hostiles contre le bac ») : lire les trois temps `real` de l'étape « Démarrage d'un conteneur ». Au-dessus de 2 s : ne pas passer aux vraies graines, revoir le budget. **Mesuré** sur `ubuntu-24.04` (x86_64, Docker 28.0.4) : 0,61 s, puis 0,09 s et 0,08 s. |
 | La liste des exécutions rend `run_attempt`, `run_started_at` et `updated_at` (champs documentés), et `run_started_at` est remis à l'heure de la relance après « Re-run failed jobs » (non vérifié ; sans effet sur la sûreté : le filet relit toute relance). | Cas 16 du scénario. |
 | « Re-run failed jobs » ne relance que la tâche `ecrire` quand `juger` a réussi, et la relance lit la pièce `verdict` de la première tentative. | Cas 16 du scénario. |
 
@@ -673,8 +673,30 @@ jobs:
 
 Attendu : tous les tests passent (aucun saut « docker absent »), et `docker ps -a` vide à la fin. Les
 règles jouées sont celles de `tests/regles/hostiles/` : réseau, prise, DNS, lecture et écriture de
-fichiers, montages, processus en masse, mémoire, descripteurs, privilèges, signaux, sortie forgée avant la
-question, sortie énorme.
+fichiers, montages, processus en masse, mémoire, descripteurs (limite vue, limite non relevable),
+privilèges, signaux, sortie forgée avant la question, sortie énorme.
+
+**Constaté au premier essai** (ubuntu-24.04, x86_64, Docker 28.0.4, cgroup v2, AppArmor et seccomp) : le
+conteneur du bac ne démarrait pas, 46 tests sur 52 échouaient (« le conteneur du bac n'a pas démarré »).
+Seule en cause, `--ulimit nofile=16` : runc applique cette limite avant d'initialiser le conteneur (montage
+de `/proc`, masquage de chemins), et 16 descripteurs ne lui suffisent pas (`OCI runtime create failed: …
+can't reopen shared directory mask`). Sur ce Mac (Colima, runc 1.3.5), il en faut au moins 16 : la marge
+était d'un descripteur. Changé dans `moteur/bac_conteneur.py` :
+
+- `docker run` reçoit `--ulimit nofile=1024` (`FICHIERS_DOCKER`, la limite souple ordinaire des processus
+  Linux) ;
+- l'amorce, avant d'annoncer « prêt » et avant de recevoir la règle, abaisse elle-même la limite, souple et
+  dure, à `FICHIERS_MAX` (16). Sans capacité (`--cap-drop ALL`, `no-new-privileges`, compte 65534), la
+  limite dure ne remonte plus : `tests/regles/hostiles/relever_limite.py` le vérifie (setrlimit et prlimit
+  refusés), `limite_fichiers.py` lit la limite vue par la règle (16 et 16) ;
+- l'amorce branche aussi la sortie d'erreur du conteneur sur `/dev/null`, et un démarrage manqué cite
+  désormais les 300 premiers caractères de la sortie d'erreur de docker dans l'erreur du moteur. Cette
+  citation ne sort que dans l'exception de panne : `moteur/verifier.py` la remplace par la phrase fixe de
+  panne, et `--silence` par `MESSAGE_SILENCE` ; elle n'apparaît que dans le journal de pytest du contrôle
+  temporaire ci-dessus, jamais dans un verdict ni dans le commentaire du robot.
+
+À refaire sur la machine de GitHub après ce changement : le contrôle temporaire ci-dessus, tous les tests
+attendus verts.
 
 ## 5. Gestes d'exploitation
 
