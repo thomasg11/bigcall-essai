@@ -1,0 +1,83 @@
+/* Soutiens : le bandeau défilant, la liste en lignes, l'encart Soutenir, la marque « soutien ».
+   Le jaune n'y apparaît pas : un soutien n'est pas un signal. La marque prend la couleur « personnes ». */
+
+/* La rangée part du même bord que la colonne de la page (.wrap : 2,5 rem, puis 1,5 et 1,125 rem). */
+.defilant { --marge-bandeau: 2.5rem; }
+/* --- bandeau ------------------------------------------------------------------------------------------ */
+.defilant { padding-block: 1.75rem; border-block: 1px solid var(--trait); }
+.defilant-tete { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1.5rem; margin-bottom: 1rem; }
+.defilant-titre { font-size: 1.125rem; font-family: var(--police-texte); font-weight: 600; color: var(--texte-2); }
+.defilant-phrase { color: var(--texte-2); }
+/* Par défaut (et sous mouvement réduit) : une rangée immobile, défilable à la main ; la copie est retirée. */
+.defilant-fenetre { overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--trait-fort) transparent; }
+.defilant-fenetre:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.defilant-rail { display: flex; width: max-content; }
+.defilant-piste { list-style: none; margin: 0; padding: .25rem 0 .5rem; padding-inline: max(var(--marge-bandeau), (100vw - var(--largeur)) / 2);
+  display: flex; align-items: center; gap: 3rem; }
+.defilant-piste > li { display: flex; align-items: center; min-height: 3rem; }
+.defilant-copie { display: none; }
+.defilant-nom { font-family: var(--police-releve); font-weight: 700; font-size: 1.375rem; color: var(--texte); white-space: nowrap; }
+.defilant-logo { display: block; height: 2rem; width: auto; max-width: 10rem; object-fit: contain; }
+.defilant-case { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border: 1px dashed var(--trait-fort);
+  border-radius: var(--rayon); color: var(--texte-2); white-space: nowrap; text-decoration: none; }
+a.defilant-case:hover { color: var(--texte); border-color: var(--texte-3); }
+
+/* Avec mouvement permis et au moins un soutien : boucle lente, en pause au survol et au focus. La seconde
+   copie (aria-hidden, sans lien) rend la boucle continue ; le rail recule de la moitié de sa largeur. */
+@media (prefers-reduced-motion: no-preference) {
+  .defilant:not(.defilant-vide) .defilant-fenetre { overflow: hidden; }
+  .defilant:not(.defilant-vide) .defilant-copie { display: flex; }
+  .defilant:not(.defilant-vide) .defilant-piste { padding-inline: 0 3rem; }
+  .defilant:not(.defilant-vide) .defilant-rail { animation: defile 48s linear infinite; }
+  .defilant:hover .defilant-rail, .defilant:focus-within .defilant-rail { animation-play-state: paused; }
+  .defilant:has(.defilant-arret input:checked) .defilant-rail { animation: none; }
+  .defilant:has(.defilant-arret input:checked) .defilant-copie { display: none; }
+  .defilant:has(.defilant-arret input:checked) .defilant-fenetre { overflow-x: auto; }
+  .defilant:has(.defilant-arret input:checked) .defilant-piste { padding-inline: max(var(--marge-bandeau), (100vw - var(--largeur)) / 2); }
+}
+/* La case ne sert que si le bandeau bouge : sous mouvement réduit, elle disparaît. */
+.defilant-arret { display: none; align-items: center; gap: .5rem; min-height: 2.75rem; margin-left: auto; color: var(--texte-2); font-size: .9375rem; cursor: pointer; }
+.defilant-arret input { width: 1.125rem; height: 1.125rem; accent-color: var(--texte); }
+@media (prefers-reduced-motion: no-preference) { .defilant-arret { display: inline-flex; } }
+@keyframes defile { to { transform: translateX(-50%); } }
+
+/* --- liste et encart ---------------------------------------------------------------------------------- */
+.soutiens-grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem); gap: 2.5rem 4rem; align-items: start;
+  padding-block: var(--espace-section); }
+.soutiens-colonne > h2 { margin-bottom: .5rem; }
+.soutiens-nombre { font-family: var(--police-releve); font-weight: 700; font-size: 1.25rem; margin-bottom: 1.5rem; }
+.soutiens-note { margin-bottom: 1rem; }
+.soutiens-liste { list-style: none; padding: 0; border-top: 1px solid var(--trait); }
+.soutien-ligne { display: grid; grid-template-columns: minmax(8rem, 1fr) minmax(0, 1.6fr) auto minmax(4.5rem, auto); gap: .25rem 1.5rem;
+  align-items: baseline; padding-block: 1rem; border-bottom: 1px solid var(--trait); }
+.soutien-nom { font-weight: 600; overflow-wrap: anywhere; }
+.soutien-compte { color: var(--texte-2); font-weight: 400; }
+.soutien-anonyme { color: var(--texte-2); }
+.soutien-message { color: var(--texte-2); }
+.soutien-message:lang(fr) { quotes: "«\00a0" "\00a0»"; }
+.soutien-date { color: var(--texte-2); font-size: .9375rem; white-space: nowrap; }
+.soutien-montant { font-family: var(--police-releve); font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+.soutiens-regle { margin-top: 3rem; display: grid; gap: .75rem; }
+.soutiens-regle h2 { font-size: 1.5rem; }
+.soutiens-regle p { max-width: var(--mesure); }
+.soutenir { display: grid; gap: 1rem; align-content: start; padding: 1.5rem; border: 1px solid var(--trait-fort); border-radius: var(--rayon); }
+.soutenir h2 { font-size: 1.5rem; }
+.soutenir-sous-titre { font-size: 1rem; font-family: var(--police-texte); font-weight: 600; margin-top: .5rem; color: var(--texte-2); }
+.soutenir .bouton { justify-self: start; }
+
+/* --- marque « soutien » ------------------------------------------------------------------------------- */
+.arobase-avec-marque { white-space: nowrap; }
+.marque-soutien { display: inline-flex; align-items: center; gap: .25rem; color: var(--cat-personnes); font-size: .8125rem; font-weight: 600; }
+.marque-soutien svg { fill: none; stroke: currentColor; stroke-width: 1.5; }
+
+@media (max-width: 960px) { .soutiens-grille { grid-template-columns: minmax(0, 1fr); } .defilant { --marge-bandeau: 1.5rem; } }
+@media (max-width: 640px) {
+  .defilant { --marge-bandeau: 1.125rem; }
+  .soutien-ligne { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "nom date" "message message" "montant montant"; }
+  .soutien-ligne > .soutien-nom { grid-area: nom; }
+  .soutien-ligne > :nth-child(2) { grid-area: message; }
+  .soutien-ligne > .soutien-date { grid-area: date; }
+  .soutien-ligne > .soutien-montant { grid-area: montant; }
+  .soutien-ligne > :empty { display: none; }
+  .defilant-piste { gap: 2rem; }
+}

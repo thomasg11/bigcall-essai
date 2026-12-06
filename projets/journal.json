@@ -1,0 +1,88 @@
+{
+  "nouvelles": [
+    {
+      "date": "2026-12-04",
+      "ordre": 2,
+      "type": "decision",
+      "qui": "tom06700",
+      "titre": {
+        "fr": "Décidé : une règle admise devient la référence à battre.",
+        "en": "Decided: an accepted rule becomes the one to beat."
+      },
+      "detail": {
+        "fr": "La règle suivante devra faire mieux qu'elle, et plus seulement mieux que la règle de départ.",
+        "en": "The next rule has to do better than it, not just better than the starting rule."
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "ordre": 3,
+      "type": "decision",
+      "qui": "tom06700",
+      "titre": {
+        "fr": "Décidé : la réserve, dernière contre-épreuve, répond seulement « confirmée » ou non.",
+        "en": "Decided: the reserve, the last check, only answers \"confirmed\" or not."
+      },
+      "detail": {
+        "fr": "Elle ne dit ni quel garde-fou a cédé, ni dans quelle zone.",
+        "en": "It doesn't say which safeguard gave way, or in which zone."
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "ordre": 3,
+      "type": "decision",
+      "qui": "tom06700",
+      "titre": {
+        "fr": "Décidé : le moteur annonce quand un défi est épuisé.",
+        "en": "Decided: the engine says when a challenge is used up."
+      },
+      "detail": {
+        "fr": "Quand plus aucune règle ne peut faire mieux que la référence, aucun essai n'est compté. La suite se décide entre personnes, par une nouvelle version de la charte.",
+        "en": "Once no rule can do better than the reference, no run is counted. What happens next is for people to decide, with a new version of the charter."
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "ordre": 4,
+      "type": "decision",
+      "qui": "tom06700",
+      "titre": {
+        "fr": "Nom retenu : {name}.",
+        "en": "Name chosen: {name}."
+      },
+      "detail": {
+        "fr": "Écartés : Garde-fou, Non Nocere et Quorum.",
+        "en": "Set aside: Garde-fou, Non Nocere and Quorum."
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "ordre": 5,
+      "type": "etape",
+      "qui": null,
+      "titre": {
+        "fr": "Le moteur de vérification est terminé.",
+        "en": "The verification engine is finished."
+      },
+      "detail": {
+        "fr": "Il rejoue une règle dans chaque zone de chaque scénario et rend un constat. Les trois dernières décisions y sont construites et relues.",
+        "en": "It replays a rule in every zone of every scenario and reports what it finds. The last three decisions are built in and reviewed."
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "ordre": 8,
+      "type": "cap",
+      "qui": "tom06700",
+      "titre": {
+        "fr": "Changement de cap : le site devient un tableau de bord de projets.",
+        "en": "Change of course: the site becomes a project dashboard."
+      },
+      "detail": {
+        "fr": "On y voit combien de personnes sont sur chaque projet, comment il avance, qui fait quoi et ce qui a été décidé.",
+        "en": "It shows how many people are on each project, how it's moving, who does what and what was decided."
+      }
+    }
+  ]
+}

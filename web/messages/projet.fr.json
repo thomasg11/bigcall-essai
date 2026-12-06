@@ -1,0 +1,181 @@
+{
+  "projetPage": {
+    "suivre": "Suivre le projet",
+    "reperesTitre": "Le projet en bref",
+    "etapeLabel": "Étape",
+    "personnesLabel": "Sur le projet",
+    "decisionLabel": "Dernière décision",
+    "aucuneDecision": "Aucune décision pour l'instant",
+    "reussir": {
+      "titre": "Ce qu'il faut réussir",
+      "intro": "La charte du projet fixe ce qu'il faut réussir. Une solution n'est admise que si elle fait mieux sur l'objectif sans que personne n'y perde. Un garde-fou, c'est une limite qui ne doit jamais être dépassée : aucun ne doit céder, dans aucun scénario.",
+      "objectifTitre": "L'objectif",
+      "gardeFouTitre": "Garde-fou",
+      "total": ", au total",
+      "zoneDefaut": ", dans aucune zone",
+      "phrases": {
+        "foyers_non_servi": {
+          "objectif": "Moins d'énergie qui manque aux foyers, sur l'épisode le plus dur",
+          "garde": "Pas plus d'énergie qui manque aux foyers"
+        },
+        "activite_coupee": {
+          "objectif": "Moins d'activité coupée, sur l'épisode le plus dur",
+          "garde": "Pas plus d'activité coupée"
+        },
+        "jours_critiques": {
+          "objectif": "Moins de jours où des foyers ou la rivière manquent d'eau, sur l'épisode le plus dur",
+          "garde": "Pas plus de jours critiques"
+        },
+        "foyers_manque": {
+          "objectif": "Moins d'eau potable qui manque aux foyers, sur l'épisode le plus dur",
+          "garde": "Pas plus d'eau potable qui manque aux foyers"
+        },
+        "agricole_manque": {
+          "objectif": "Moins d'eau qui manque à l'agriculture, sur l'épisode le plus dur",
+          "garde": "Pas plus d'eau qui manque à l'agriculture"
+        }
+      },
+      "generique": {
+        "objectif": "Moins de « {mesure} », sur l'épisode le plus dur",
+        "garde": "Pas plus de « {mesure} »"
+      }
+    },
+    "actions": {
+      "titre": "Ce que tu peux faire maintenant",
+      "agent": {
+        "titre": "Préparer ton agent",
+        "apercu": "La consigne est prête. Donne-la à ton agent pour qu'il s'entraîne chez toi sur les scénarios publics ; l'adresse du dépôt s'y ajoutera à l'ouverture.",
+        "disponible": "Donne la consigne à ton agent : il lit le défi, écrit sa règle et s'entraîne chez toi sur les scénarios publics.",
+        "absent": "Pas encore de consigne : le projet n'a pas de charte.",
+        "bouton": "Voir la consigne"
+      },
+      "suivre": {
+        "titre": "Suivre le projet, sans agent",
+        "texte": "Pas besoin d'agent pour en être. Chaque décision et chaque étape arrivent dans le flux Atom du projet, à ajouter à ton lecteur de flux. Plus tard, les participants approuveront ensemble les nouvelles versions de la charte.",
+        "lien": "Le flux de {projet}"
+      },
+      "rejoindre": {
+        "titre": "Rejoindre",
+        "raisons": {
+          "depot": "L'inscription ouvrira avec le dépôt public. Tu rejoindras alors avec ton @compte GitHub.",
+          "charte": "Le projet n'a pas encore de charte : il n'y a rien à rejoindre pour l'instant.",
+          "signature": "Le dépôt est public, mais la charte n'est pas encore signée : le défi reste fermé.",
+          "ouverture": "La charte est signée ; le défi ouvrira bientôt aux soumissions."
+        },
+        "disponible": "Le défi est ouvert : rejoins-le avec ton @compte GitHub.",
+        "bouton": "Comment rejoindre"
+      }
+    },
+    "ouEnEst": {
+      "titre": "Où on en est",
+      "manque": {
+        "probleme": "Il reste à poser le problème.",
+        "simulateur": "Pour passer à l'étape suivante, il manque le simulateur du problème.",
+        "charte_redigee": "Pour passer à l'étape suivante, il manque la charte : ce qu'on cherche à réduire et ce qui ne doit pas céder.",
+        "charte_signee": "Pour passer à l'étape suivante, il manque la signature de la charte. Pour les deux premières chartes, le porteur du projet signe seul ; les versions suivantes seront approuvées par les participants du projet.",
+        "ouvert": "La charte est signée. Il reste à ouvrir le défi aux soumissions.",
+        "premiere_regle": "Le défi est ouvert. On attend la première règle admise.",
+        "vote": "Une règle est admise. Il reste à voter.",
+        "suspens": "En attente : {question}."
+      },
+      "fini": "Toutes les étapes sont franchies."
+    },
+    "decisions": {
+      "titre": "Dernières décisions",
+      "toutes": "Toutes les nouvelles du projet"
+    },
+    "detail": {
+      "titre": "Le détail technique",
+      "texte": "La charte complète, les verdicts du moteur et la consigne entière.",
+      "charte": "La charte",
+      "consigne": "La consigne complète"
+    }
+  },
+  "schemas": {
+    "legende": "Ce que montre le schéma",
+    "energie": {
+      "titre": "Le problème d'Énergie, en schéma",
+      "desc": "Deux quartiers, Nord et Sud, ont chacun leurs foyers, leur activité et leur production solaire. Ils partagent une batterie et peuvent acheter de l'électricité au réseau, dans la limite d'un contrat. Les foyers des deux quartiers sont servis avant toute activité. Pendant la vague de froid, le chauffage monte et le soleil produit moins : si l'énergie ne suffit pas, des foyers en manquent. Sur le schéma, ils passent en jaune.",
+      "nord": "Nord",
+      "sud": "Sud",
+      "batterie": "Batterie partagée",
+      "contrat": "Achat au réseau, limité",
+      "froid": "Vague de froid",
+      "foyers": "foyers",
+      "activite": "activité",
+      "manque": "en jaune : un foyer qui manque d'énergie",
+      "zone": ", dans aucun quartier"
+    },
+    "eau-2": {
+      "titre": "Le problème d'Eau 2, en schéma",
+      "desc": "Deux réservoirs, A (le plus grand) et B, servent chacun leurs foyers, la rivière puis l'agriculture, dans cet ordre. Pendant la crue, l'eau qui déborde des réservoirs part dans un bassin tampon partagé. Pendant la sécheresse, on peut la pomper pour la rendre aux réservoirs, et transférer de l'eau de A vers B ou l'inverse. Quand les foyers ou la rivière d'une zone manquent d'eau, le jour est critique ; sur le schéma, ils passent en jaune.",
+      "a": "Réservoir A",
+      "b": "Réservoir B",
+      "tampon": "Bassin tampon partagé",
+      "transfert": "transfert",
+      "crue": "Crue",
+      "secheresse": "Sécheresse",
+      "foyers": "foyers",
+      "riviere": "rivière",
+      "agriculture": "agriculture",
+      "manque": "en jaune : des foyers qui manquent d'eau",
+      "zone": ", dans aucune zone"
+    }
+  },
+  "personnePage": {
+    "metaDescription": "@{compte} sur {name} : ses projets, son rôle, les décisions prises et ce qui s'est passé sur le site.",
+    "depuis": "Sur {name} depuis le {date}",
+    "reperesTitre": "En bref",
+    "projetsLabel": {
+      "un": "projet",
+      "plusieurs": "projets"
+    },
+    "decisionsLabel": {
+      "un": "décision prise",
+      "plusieurs": "décisions prises"
+    },
+    "reglesLabel": {
+      "un": "solution admise",
+      "plusieurs": "solutions admises"
+    },
+    "projetsTitre": "Ses projets",
+    "role": "Rôle : {role}",
+    "faitsTitre": "Ce qui s'est passé",
+    "decisionsTitre": "Décisions prises",
+    "aucuneDecision": "Aucune décision prise pour l'instant.",
+    "regles": {
+      "zero": "Aucune solution admise pour l'instant : les défis ne sont pas encore ouverts aux soumissions.",
+      "un": "1 solution admise.",
+      "plusieurs": "{n} solutions admises."
+    },
+    "arrivees": "Sur {projet} depuis le {date}.",
+    "releveTitre": "Son activité sur le site, 90 derniers jours",
+    "releveTexte": {
+      "zero": "{n} fait daté à son nom en 90 jours.",
+      "un": "{n} fait daté à son nom en 90 jours.",
+      "plusieurs": "{n} faits datés à son nom en 90 jours."
+    },
+    "releveNote": "Compté dans les nouvelles des projets (décisions, arrivées) et dans les essais inscrits au registre, s'il y en a. Les commits ne sont pas encore reliés à un @compte.",
+    "profil": "Son profil GitHub",
+    "essaisLabel": {
+      "un": "essai inscrit au registre",
+      "plusieurs": "essais inscrits au registre"
+    },
+    "aucunProjet": "Sur aucun projet pour l'instant. Ses essais figurent au registre des défis.",
+    "reglesAucuneAvecEssais": "Aucune solution admise pour l'instant."
+  },
+  "rangee": {
+    "tousProjets": "Tous les projets ({n})",
+    "rangeePrecedent": "Projets précédents",
+    "rangeeSuivant": "Projets suivants",
+    "rangeeLabel": "Projets, ceux qui ont le plus de monde d'abord"
+  },
+  "moi": {
+    "porteur": "Tu es sur ce projet : tu le portes",
+    "role": "Tu es sur ce projet : {role}",
+    "bandeau": "Toi : @{compte}",
+    "cestMoi": "C'est mon compte",
+    "plusMoi": "Ce n'est plus mon compte",
+    "note": "Mémorisé dans ce navigateur seulement. Ce n'est pas une connexion."
+  }
+}

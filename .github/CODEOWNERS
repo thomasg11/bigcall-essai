@@ -1,0 +1,35 @@
+# Propriétaires désignés (docs-brain/specs/etape-github.md, 5.6 et 10).
+#
+# Avec la règle « relecture des propriétaires désignés » sur la branche principale, toute pull request qui
+# touche un fichier ci-dessous attend la relecture d'un propriétaire : elle n'est jamais fusionnée par le
+# robot. Seul `soumissions/` n'a pas de propriétaire : une pull request qui ne touche que lui reste
+# fusionnable par le contrôle « jugement ». Le registre vit sur la branche de données `registre`, hors de ce
+# fichier.
+#
+# ============================================================================================================
+# À REMPLACER AVANT D'ACTIVER LA PROTECTION DE BRANCHE : @tom06700 n'est pas un compte
+# (le « _ » est interdit dans un nom de compte GitHub). GitHub IGNORE une ligne dont le propriétaire est
+# invalide : tant que ce nom n'est pas remplacé par le compte (ou l'équipe) choisi, AUCUN fichier n'a de
+# propriétaire et rien n'exige de relecture. Après remplacement, vérifier sur GitHub que ce fichier
+# n'affiche aucune erreur (voir docs/mise-en-place-github.md).
+# ============================================================================================================
+
+# Tout le dépôt, par défaut : moteur, contrôles, défis (chartes, simulateurs, scénarios, témoins), projets,
+# site, tests, documentation, et ce fichier.
+*                    @tom06700
+
+# Nommés aussi un par un, pour qu'un futur changement de la ligne « * » ne les découvre pas.
+/moteur/             @tom06700
+/controle/           @tom06700
+/defis/              @tom06700
+/projets/            @tom06700
+/web/                @tom06700
+/.github/            @tom06700
+/conftest.py         @tom06700
+/tests/              @tom06700
+
+# Le seul dossier ouvert à la fusion automatique : pas de propriétaire.
+/soumissions/
+# … sauf ses fichiers d'accueil, qui ne sont pas des soumissions.
+/soumissions/README.md @tom06700
+/soumissions/.gitkeep  @tom06700

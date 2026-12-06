@@ -1,0 +1,277 @@
+{
+  "version": "EAU-005-v1",
+  "empreinte_plan": "c93bdb151ba48a6d21f05f53ace65587646c9a2d85f5973e521327de8fb48433",
+  "validation_gelee": "3c274949729ada4219792bb123082f7f88fa1388518e2c93c457a8b8384d3308",
+  "candidat": {
+    "jours_reserve": 16,
+    "jours_urgence": 6
+  },
+  "selection": "diagnostic",
+  "temoin": {
+    "critique_max": 27,
+    "critique_total": 46,
+    "foyers": [
+      138,
+      172
+    ],
+    "fluvial": [
+      239,
+      254
+    ],
+    "agricole": 18571,
+    "transfert": 1764,
+    "pire": "ea005-gele-6"
+  },
+  "regle": {
+    "critique_max": 26,
+    "critique_total": 45,
+    "foyers": [
+      138,
+      174
+    ],
+    "fluvial": [
+      242,
+      249
+    ],
+    "agricole": 18571,
+    "transfert": 1698,
+    "pire": "ea005-gele-6"
+  },
+  "garde_fous": {
+    "foyers_A": true,
+    "foyers_B": false,
+    "agricole": true
+  },
+  "reduit_pire": true,
+  "admis": false,
+  "detail": {
+    "temoin": {
+      "ea005-gele-1": {
+        "critiques": 1,
+        "foyers": [
+          0,
+          0
+        ],
+        "fluvial": [
+          8,
+          0
+        ],
+        "agricole": 2186,
+        "A_vers_B": 0,
+        "B_vers_A": 360
+      },
+      "ea005-gele-2": {
+        "critiques": 10,
+        "foyers": [
+          0,
+          44
+        ],
+        "fluvial": [
+          0,
+          55
+        ],
+        "agricole": 2072,
+        "A_vers_B": 360,
+        "B_vers_A": 0
+      },
+      "ea005-gele-3": {
+        "critiques": 0,
+        "foyers": [
+          0,
+          0
+        ],
+        "fluvial": [
+          0,
+          0
+        ],
+        "agricole": 2315,
+        "A_vers_B": 238,
+        "B_vers_A": 80
+      },
+      "ea005-gele-4": {
+        "critiques": 0,
+        "foyers": [
+          0,
+          0
+        ],
+        "fluvial": [
+          0,
+          0
+        ],
+        "agricole": 2179,
+        "A_vers_B": 107,
+        "B_vers_A": 172
+      },
+      "ea005-gele-5": {
+        "critiques": 0,
+        "foyers": [
+          0,
+          0
+        ],
+        "fluvial": [
+          0,
+          0
+        ],
+        "agricole": 2715,
+        "A_vers_B": 48,
+        "B_vers_A": 80
+      },
+      "ea005-gele-6": {
+        "critiques": 27,
+        "foyers": [
+          81,
+          79
+        ],
+        "fluvial": [
+          167,
+          151
+        ],
+        "agricole": 2690,
+        "A_vers_B": 63,
+        "B_vers_A": 31
+      },
+      "ea005-gele-7": {
+        "critiques": 8,
+        "foyers": [
+          57,
+          49
+        ],
+        "fluvial": [
+          64,
+          48
+        ],
+        "agricole": 1534,
+        "A_vers_B": 63,
+        "B_vers_A": 10
+      },
+      "ea005-gele-8": {
+        "critiques": 0,
+        "foyers": [
+          0,
+          0
+        ],
+        "fluvial": [
+          0,
+          0
+        ],
+        "agricole": 2880,
+        "A_vers_B": 150,
+        "B_vers_A": 2
+      }
+    },
+    "regle": {
+      "ea005-gele-1": {
+        "critiques": 1,
+        "foyers": [
+          0,
+          0
+        ],
+        "fluvial": [
+          8,
+          0
+        ],
+        "agricole": 2186,
+        "A_vers_B": 0,
+        "B_vers_A": 360
+      },
+      "ea005-gele-2": {
+        "critiques": 10,
+        "foyers": [
+          0,
+          44
+        ],
+        "fluvial": [
+          0,
+          55
+        ],
+        "agricole": 2072,
+        "A_vers_B": 360,
+        "B_vers_A": 0
+      },
+      "ea005-gele-3": {
+        "critiques": 0,
+        "foyers": [
+          0,
+          0
+        ],
+        "fluvial": [
+          0,
+          0
+        ],
+        "agricole": 2315,
+        "A_vers_B": 238,
+        "B_vers_A": 80
+      },
+      "ea005-gele-4": {
+        "critiques": 0,
+        "foyers": [
+          0,
+          0
+        ],
+        "fluvial": [
+          0,
+          0
+        ],
+        "agricole": 2179,
+        "A_vers_B": 107,
+        "B_vers_A": 172
+      },
+      "ea005-gele-5": {
+        "critiques": 0,
+        "foyers": [
+          0,
+          0
+        ],
+        "fluvial": [
+          0,
+          0
+        ],
+        "agricole": 2715,
+        "A_vers_B": 30,
+        "B_vers_A": 62
+      },
+      "ea005-gele-6": {
+        "critiques": 26,
+        "foyers": [
+          83,
+          79
+        ],
+        "fluvial": [
+          170,
+          146
+        ],
+        "agricole": 2690,
+        "A_vers_B": 60,
+        "B_vers_A": 23
+      },
+      "ea005-gele-7": {
+        "critiques": 8,
+        "foyers": [
+          55,
+          51
+        ],
+        "fluvial": [
+          64,
+          48
+        ],
+        "agricole": 1534,
+        "A_vers_B": 60,
+        "B_vers_A": 9
+      },
+      "ea005-gele-8": {
+        "critiques": 0,
+        "foyers": [
+          0,
+          0
+        ],
+        "fluvial": [
+          0,
+          0
+        ],
+        "agricole": 2880,
+        "A_vers_B": 137,
+        "B_vers_A": 0
+      }
+    }
+  }
+}

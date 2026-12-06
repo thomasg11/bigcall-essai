@@ -1,0 +1,14 @@
+/* Polices. Aucune ressource distante.
+   Visée pour les titres et les relevés : Archivo (licence OFL, github.com/Omnibus-Type/Archivo), en variable
+   (graisse et chasse), pour ses chiffres tabulaires et sa version étroite. Son téléchargement a été refusé au
+   moment de la refonte : en attendant, une pile de polices système à chiffres nets (DIN Alternate sur macOS,
+   Bahnschrift sur Windows, Roboto Condensed sur Android).
+   Pour l'ajouter : déposer le fichier dans web/app/polices/ puis décommenter la ligne ci-dessous. L'adresse
+   est relative : Next.js l'empaquette et lui ajoute le sous-chemin d'hébergement. */
+/* @font-face { font-family: "Releve"; src: url("./polices/Archivo[wdth,wght].woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; } */
+
+:root {
+  --police-releve: "Releve", "DIN Alternate", "Bahnschrift", "DIN 2014", "Barlow", "Roboto Condensed", system-ui, sans-serif;
+  --police-texte: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", Roboto, sans-serif;
+  --police-code: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}

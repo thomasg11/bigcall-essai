@@ -1,0 +1,112 @@
+/* La page d'un projet, en trois temps. Un seul point fort par écran : le problème et son schéma, puis ce
+   qu'il faut réussir, puis le suivi ; le détail technique est replié. */
+
+/* --- 1. comprendre ---------------------------------------------------------------------------------- */
+.pj-tete { padding-block: clamp(1.5rem, 3vw, 2.25rem) 0; border-bottom: 1px solid var(--trait); }
+.pj-grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 2rem clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.pj-sans-schema { grid-template-columns: minmax(0, 1fr); max-width: 52rem; }
+.pj-texte { display: grid; gap: 1.25rem; align-content: center; }
+.pj-texte .ariane ol { margin-bottom: 0; }
+.pj-titre { display: grid; gap: .875rem; }
+.pj-nom { font-family: var(--police-releve); font-size: 1.5rem; font-weight: 700; color: var(--texte-2); line-height: 1.1; }
+.pj-probleme { font-family: var(--police-releve); font-size: clamp(2.125rem, 3.6vw, 3.25rem); font-weight: 700; line-height: 1.04;
+  letter-spacing: -.01em; text-wrap: balance; }
+.pj-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+/* Trois repères calculés, comme les compteurs de l'accueil : un filet entre chacun, pas de boîtes. */
+.pj-reperes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  border-top: 1px solid var(--trait); }
+.pj-reperes > div { display: grid; gap: .375rem; align-content: start; padding: 1rem 1.5rem 1.25rem; border-left: 1px solid var(--trait); }
+.pj-reperes > div:first-child { border-left: 0; padding-left: 0; }
+.pj-reperes dt { color: var(--texte-2); font-size: .875rem; font-weight: 600; }
+.pj-reperes dd { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .75rem; }
+.pj-repere-fort { font-family: var(--police-releve); font-weight: 700; font-size: 1.5rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.pj-repere-signal { color: var(--signal); font-weight: 600; }
+.pj-monos { display: flex; gap: .25rem; }
+.pj-monos a { display: grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; border-radius: 50%; }
+.pj-repere-lien { font-weight: 600; }
+.pj-reperes time { color: var(--texte-2); font-size: .875rem; }
+
+/* --- 2. avoir envie ------------------------------------------------------------------------------------ */
+.tuiles { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 0; border-top: 1px solid var(--trait-fort); }
+.tuile { display: grid; align-content: start; gap: .625rem; padding: 1.5rem 1.75rem 1.75rem 0; }
+.tuile + .tuile { padding-left: 1.75rem; border-left: 1px solid var(--trait); }
+.tuile-signe { width: 7.5rem; height: 3rem; overflow: visible; margin-bottom: .25rem; }
+.tuile-signe path, .tuile-signe rect { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.ts-regle, .ts-grad { stroke: var(--texte-3); stroke-width: 2; }
+.ts-trace, .ts-pointe { stroke: var(--texte); stroke-width: 3; }
+.ts-plafond { stroke: var(--texte); stroke-width: 3; stroke-dasharray: 1 7; }
+.ts-barre { stroke: var(--texte-2); stroke-width: 2.5; }
+.tuile-titre { color: var(--texte-2); font-family: var(--police-texte); font-size: .9375rem; font-weight: 600; }
+.tuile-objectif .tuile-titre { color: var(--texte); }
+.tuile-texte { font-family: var(--police-releve); font-size: clamp(1.25rem, 1.8vw, 1.5rem); font-weight: 700; line-height: 1.2; max-width: 24ch; }
+
+.pj-maintenant h2 { margin-bottom: 2rem; }
+.gestes { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 2rem 2.5rem; }
+.geste { display: grid; align-content: start; justify-items: start; gap: .75rem; padding-top: 1.25rem; border-top: 2px solid var(--trait-fort); }
+.geste:first-child { border-top-color: var(--texte); }
+.geste h3 { font-size: 1.375rem; }
+.geste p { color: var(--texte-2); max-width: 40ch; }
+.geste > a:not(.bouton) { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; }
+
+/* --- 3. suivre et vérifier ------------------------------------------------------------------------- */
+.pj-ou-grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 2rem 4rem; align-items: start; }
+.pj-ou h2 { margin-bottom: 1rem; }
+.pj-manque { max-width: 44ch; font-size: 1.125rem; }
+.pj-manque-signe { display: inline-block; margin-right: .5rem; vertical-align: .05em; fill: var(--signal); }
+.pj-qui-grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 2.5rem 4rem; align-items: start; }
+.pj-qui-grille h2 { margin-bottom: 1.25rem; }
+.pj-qui-grille .equipe { grid-template-columns: 1fr; margin-top: 0; }
+
+.pj-detail-section { padding-block: 2rem; }
+.pj-detail { border-top: 1px solid var(--trait-fort); border-bottom: 1px solid var(--trait-fort); }
+.pj-detail > summary { display: grid; gap: .25rem; min-height: 2.75rem; padding: 1.25rem 0 1.25rem 2rem; cursor: pointer; list-style: none; position: relative; }
+.pj-detail > summary::-webkit-details-marker { display: none; }
+.pj-detail > summary::before { content: ""; position: absolute; left: .25rem; top: 1.75rem; width: .625rem; height: .625rem;
+  border-right: 2px solid var(--texte); border-bottom: 2px solid var(--texte); transform: rotate(-45deg); transition: transform .16s ease-out; }
+.pj-detail[open] > summary::before { transform: rotate(45deg); }
+.pj-detail > summary h2 { font-size: 1.5rem; }
+.pj-detail-texte { color: var(--texte-2); }
+.pj-detail-bloc { display: grid; gap: 1rem; padding-block: 1.5rem 2rem; border-top: 1px solid var(--trait); scroll-margin-top: 1rem; }
+.pj-detail-bloc .section { padding-block: 0; }
+.pj-detail-bloc .wrap { width: 100%; }
+
+/* --- page d'une personne ----------------------------------------------------------------------------- */
+.ps-tete { display: grid; gap: 1.5rem; }
+.ps-tete .ariane ol { margin-bottom: 0; }
+.ps-identite { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 2rem; }
+.ps-compte { font-family: var(--police-releve); font-size: clamp(2.25rem, 5vw, 3.5rem); font-weight: 700; line-height: 1; overflow-wrap: anywhere; }
+.ps-depuis { margin-top: .5rem; color: var(--texte-2); font-size: 1.0625rem; }
+.ps-chiffre { font-size: clamp(2rem, 4vw, 2.75rem); }
+.ps-projets { list-style: none; padding: 0; display: grid; margin-top: 1.5rem; border-top: 1px solid var(--trait); }
+.ps-projet { display: grid; grid-template-columns: minmax(10rem, 1fr) minmax(10rem, 1fr) minmax(10rem, 1fr) minmax(12rem, 1.2fr); gap: .25rem 1.5rem;
+  align-items: baseline; padding-block: 1rem; border-bottom: 1px solid var(--trait); color: var(--texte-2); }
+.ps-projet-nom { display: inline-flex; align-items: center; min-height: 2.75rem; margin-block: -.5rem; width: fit-content;
+  font-family: var(--police-releve); font-size: 1.375rem; font-weight: 700; color: var(--texte); }
+.ps-projet-etape { color: var(--signal); font-weight: 600; }
+.ps-faits { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 2.5rem 4rem; align-items: start; }
+.ps-faits h2 { margin-bottom: 1.25rem; }
+.ps-decisions-titre { font-size: 1.375rem; margin-bottom: 1rem; }
+.ps-regles { margin-top: 1.5rem; max-width: var(--mesure); }
+.releve-personne { display: grid; gap: .5rem; margin: 0; }
+.releve-svg { width: 100%; height: auto; overflow: visible; }
+.releve-jour { stroke: var(--trait-fort); stroke-width: 2; stroke-linecap: round; }
+.releve-jour-plein { stroke: var(--texte); stroke-width: 4; }
+.releve-texte { font-weight: 600; }
+.releve-svg .axe-texte { fill: var(--texte-2); font-size: 12px; }
+
+@media (prefers-reduced-motion: reduce) { .pj-detail > summary::before { transition: none; } }
+@media (max-width: 960px) {
+  .pj-grille, .pj-ou-grille, .pj-qui-grille, .ps-faits { grid-template-columns: minmax(0, 1fr); }
+  .ps-projet { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .pj-reperes { grid-template-columns: minmax(0, 1fr); }
+  .pj-reperes > div { border-left: 0; padding-inline: 0; border-top: 1px solid var(--trait); }
+  .pj-reperes > div:first-child { border-top: 0; }
+  .tuile, .tuile + .tuile { padding: 1.25rem 0; border-left: 0; }
+  .tuile + .tuile { border-top: 1px solid var(--trait); }
+  .ps-projet { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) { .releve-svg .axe-texte { font-size: 18px; } }

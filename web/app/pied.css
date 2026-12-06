@@ -1,0 +1,38 @@
+/* Pied de page « plan du site » : marque, accroche et liens à gauche ; plan en quatre colonnes à droite ;
+   filet puis année, avertissement, relevé et porteur en bas. Le pied reste en bas des pages courtes
+   (le contenu s'étire, voir global.css). */
+.pied { border-top: 1px solid var(--trait); color: var(--texte-2); font-size: .9375rem; }
+.pied-haut { display: grid; grid-template-columns: minmax(14rem, 1fr) minmax(0, 2.4fr); gap: 2.5rem 4rem; padding-block: 3rem 2.5rem; }
+.pied-marque { display: grid; align-content: start; gap: .75rem; }
+.pied .marque { color: var(--texte); min-height: 0; padding: 0; margin: 0; }
+.pied .logotype { height: 1.5rem; }
+.pied-accroche { font-family: var(--police-releve); font-weight: 700; font-size: 1.125rem; color: var(--texte); }
+.pied-icones { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .25rem; }
+.pied-icone { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--trait-fort);
+  border-radius: var(--rayon); color: var(--texte-2); transition: color .16s ease-out, border-color .16s ease-out; }
+.pied-icone:hover { color: var(--texte); border-color: var(--texte-3); }
+.icone { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+.pied-plan { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem 1.5rem; }
+.pied-colonne { display: grid; align-content: start; gap: .5rem; }
+.pied-titre { font-family: var(--police-releve); font-size: 1.0625rem; font-weight: 700; color: var(--texte); }
+.pied-colonne ul { list-style: none; padding: 0; display: grid; }
+.pied-colonne a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--texte-2); text-decoration: none; }
+.pied-colonne a:hover { color: var(--texte); text-decoration: underline 1px; text-underline-offset: .3em; }
+
+.pied-bas { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 2rem;
+  padding-block: 1.25rem 2rem; border-top: 1px solid var(--trait); font-size: .875rem; }
+.pied-releve { flex: 1 1 24rem; text-align: center; }
+.pied-bas .arobase { color: var(--texte); }
+
+@media (prefers-reduced-motion: reduce) { .pied-icone { transition: none; } }
+@media (max-width: 960px) {
+  .pied-haut { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .pied-plan { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pied-releve { text-align: left; flex-basis: 100%; order: 3; }
+}
+@media (max-width: 340px) {
+  .pied-plan { grid-template-columns: 1fr; }
+}

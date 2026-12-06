@@ -1,0 +1,160 @@
+/* Big Call : un instrument de mesure. Fond graphite, traits de graduation, une seule couleur vive (le jaune
+   d'un mètre ruban) réservée au signal : l'étape en cours, le dernier jour, ce qui a été décidé, ce qui empire.
+   Aucun dégradé, aucune lueur, aucune police distante. Les polices sont dans polices.css. */
+:root {
+  color-scheme: dark;
+  --fond: #0f1214;
+  --plaque: #161a1d;
+  --plaque-2: #1d2226;
+  --trait: #2a3035;
+  --trait-fort: #434b51;
+  --texte: #ebe8e0;
+  --texte-2: #a9aca6;
+  --texte-3: #858a85;
+  --signal: #ffd23f;
+  --signal-clair: #ffe17a;
+  --signal-fond: #2c2610;
+  --sur-signal: #0f1214;
+  --rayon: 6px;
+  --mesure: 66ch;
+  --largeur: 1240px;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --espace-section: clamp(3.5rem, 7vw, 5.5rem);
+  /* Noms repris par la page des résultats (resultats.css). */
+  --ink: var(--texte);
+  --muted: var(--texte-2);
+  --line: var(--trait);
+  --card: var(--plaque);
+  --tint: var(--plaque-2);
+  --focus: var(--signal);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scrollbar-color: var(--trait-fort) var(--fond); }
+body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; background: var(--fond); color: var(--texte);
+  font: 1rem/1.6 var(--police-texte); caret-color: var(--signal); font-variant-numeric: tabular-nums; }
+/* Le contenu s'étire : sur une page courte, le pied reste en bas de la fenêtre. */
+body > main { flex: 1 0 auto; }
+::selection { background: var(--signal); color: var(--sur-signal); }
+h1, h2, h3, h4, h5, h6, p, dl, dd, ol, ul, figure, pre { margin: 0; }
+a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; text-decoration-color: var(--trait-fort); }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+#contenu:focus { outline: none; }
+p, li, dd { text-wrap: pretty; }
+h1, h2 { font-family: var(--police-releve); font-weight: 700; line-height: 1.05; letter-spacing: -.01em; text-wrap: balance; }
+h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); }
+h2 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); }
+h3 { font-size: 1.125rem; line-height: 1.35; font-weight: 600; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.wrap { width: min(calc(100% - 5rem), var(--largeur)); margin-inline: auto; }
+
+.skip { position: absolute; z-index: 40; top: .5rem; left: 1rem; transform: translateY(-200%); display: inline-flex; align-items: center;
+  min-height: 2.75rem; padding: .5rem 1rem; border-radius: var(--rayon); background: var(--signal); color: var(--sur-signal); font-weight: 600; }
+.skip:focus { transform: none; }
+
+/* --- en-tête ------------------------------------------------------------------------------------- */
+.entete { border-bottom: 1px solid var(--trait); }
+.entete-ligne { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 2rem; padding-block: .5rem; }
+/* Le logotype (kit du logo) : 30 px de haut dans l'en-tête, jamais moins de 20 px. Zone de protection : un
+   quart de sa hauteur de chaque côté (7,5 px), assurée par la marge du lien. */
+.marque { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: .5rem; margin-inline: -.5rem; color: var(--texte); text-decoration: none; }
+.logotype { display: block; height: 1.875rem; width: auto; aspect-ratio: 569 / 217; }
+.logotype-geste { fill: var(--signal); }
+.nav { margin-left: auto; }
+.nav > ul, .langues ul { display: flex; flex-wrap: wrap; list-style: none; padding: 0; }
+.nav > ul { gap: 0 .25rem; }
+.langues ul { align-items: center; border: 1px solid var(--trait-fort); border-radius: var(--rayon); }
+.langues li + li { border-left: 1px solid var(--trait-fort); }
+.langues a, .langue-active { display: inline-flex; align-items: center; justify-content: center; min-width: 2.75rem; min-height: 2.75rem;
+  font-family: var(--police-releve); font-weight: 700; font-size: .9375rem; text-decoration: none; }
+.langues a { color: var(--texte-2); }
+.langues a:hover { color: var(--texte); }
+.langue-active { color: var(--signal); }
+
+/* --- boutons ------------------------------------------------------------------------------------- */
+.bouton { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 3rem; padding: .5rem 1.25rem;
+  border-radius: 4px; border: 1px solid transparent; font: inherit; font-weight: 600; line-height: 1.25; text-decoration: none;
+  cursor: pointer; text-align: center; transition: background-color .16s ease-out, border-color .16s ease-out, color .16s ease-out; }
+.bouton-plein { background: var(--signal); color: var(--sur-signal); }
+.bouton-plein:hover { background: var(--signal-clair); }
+.bouton-ligne { border-color: var(--trait-fort); color: var(--texte); background: transparent; }
+.bouton-ligne:hover { border-color: var(--texte-2); background: var(--plaque-2); }
+.bouton:active { transform: translateY(1px); }
+.bouton-petit { min-height: 2.75rem; padding-inline: 1rem; }
+.bouton[data-statut="copie"] { background: var(--plaque-2); color: var(--texte); border-color: var(--signal); }
+
+/* --- sections ------------------------------------------------------------------------------------ */
+.section { padding-block: var(--espace-section); scroll-margin-top: 1rem; }
+.section + .section, .recents { border-top: 1px solid var(--trait); }
+.section-tete { display: grid; gap: .75rem; margin-bottom: 2.5rem; max-width: 48rem; }
+.section-intro, .intro { color: var(--texte-2); font-size: 1.125rem; max-width: var(--mesure); }
+.note { color: var(--texte-2); font-size: .9375rem; max-width: var(--mesure); }
+.lead { font-size: 1.125rem; max-width: var(--mesure); }
+.suite { margin-top: 1.5rem; }
+.suite a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; }
+.etiquette-attente { width: fit-content; padding: .125rem .5rem; border: 1px solid var(--trait-fort); border-radius: 4px;
+  color: var(--texte-2); font-size: .875rem; }
+.page-tete { padding-block: clamp(2.5rem, 6vw, 4.5rem); border-bottom: 1px solid var(--trait); }
+.page-tete .intro { margin-top: 1rem; }
+.page-corps { padding-block: 2.5rem var(--espace-section); }
+
+/* --- panneaux latéraux (ouverts par leur ancre, :target) ---------------------------------------- */
+.panneau { display: none; position: fixed; inset: 0; z-index: 30; grid-template-columns: minmax(0, 1fr) min(40rem, 100%); }
+.panneau:target { display: grid; }
+.panneau-fond { background: #000000a6; cursor: default; }
+.panneau-corps { grid-column: 2; height: 100dvh; overflow-y: auto; overscroll-behavior: contain; background: var(--plaque);
+  border-left: 1px solid var(--trait-fort); padding: clamp(1.25rem, 3vw, 2.25rem); display: flex; flex-direction: column; gap: 1.25rem; }
+.panneau-corps:focus, .panneau-corps:focus-visible { outline: none; }
+.panneau-tete { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.panneau-tete h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+.panneau-annonce { font-size: 1.125rem; font-weight: 600; }
+.panneau-texte { color: var(--texte-2); max-width: var(--mesure); }
+.panneau-liens { list-style: none; padding: 0; display: grid; gap: .25rem; }
+.panneau-liens a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; }
+.consigne-texte { font-family: var(--police-code); font-size: .875rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere;
+  background: var(--fond); border: 1px solid var(--trait); border-radius: var(--rayon); padding: 1rem 1.25rem; }
+.copie { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.copie-statut { font-size: .9375rem; }
+
+/* --- choix de langue, 404 ------------------------------------------------------------------------ */
+.choix-langue { min-height: 100dvh; display: grid; place-content: center; gap: 2rem; padding: 2rem; text-align: center; }
+.choix-langue ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem 3rem; }
+.choix-langue li { display: grid; gap: .75rem; justify-items: center; }
+.choix-langue h1, .choix-langue h2 { font-size: 2rem; }
+.choix-langue .brand { color: var(--texte); }
+.choix-langue .logotype { height: 2.5rem; }
+
+/* --- pied ---------------------------------------------------------------------------------------- */
+/* Le pied de page « plan du site » est dans menus.css. */
+
+@media (prefers-reduced-motion: no-preference) {
+  .panneau:target .panneau-corps { animation: entree-panneau .4s var(--ease); }
+  .panneau:target .panneau-fond { animation: entree-fond .25s ease-out; }
+}
+@keyframes entree-panneau { from { translate: 2rem 0; opacity: 0; } }
+@keyframes entree-fond { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .bouton { transition: none; }
+  .bouton:active { transform: none; }
+}
+
+@media (max-width: 960px) {
+  .wrap { width: min(calc(100% - 3rem), var(--largeur)); }
+}
+@media (max-width: 640px) {
+  .wrap { width: calc(100% - 2.25rem); }
+  .entete-ligne { gap: 0 1rem; }
+  .nav { order: 3; margin-left: -.5rem; width: calc(100% + 1rem); }
+  .langues { margin-left: auto; }
+  .section-intro, .intro { font-size: 1.0625rem; }
+  .panneau { grid-template-columns: 1fr; }
+  .panneau-fond { display: none; }
+  .panneau-corps { grid-column: 1; border-left: 0; }
+}
+
+/* « C'est mon compte » (public/moi.js) : rien ne change sans JavaScript ou sans compte mémorisé. */
+.si-moi, html:not([data-js]) .besoin-js { display: none; }
+.moi-bloc { margin-top: 1rem; display: grid; gap: .5rem; justify-items: start; }
+.moi-bloc .note { color: var(--texte-2); font-size: .875rem; }

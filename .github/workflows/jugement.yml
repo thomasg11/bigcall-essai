@@ -1,0 +1,418 @@
+# Contrôle « jugement » : deuxième et troisième tâches (docs-brain/specs/etape-github.md, 5.3 et 10).
+#
+# Déclenché par la fin du contrôle « forme » (`workflow_run`). Ce déclencheur exécute TOUJOURS ce fichier tel
+# qu'il est sur la branche principale, avec le code de la branche principale : jamais le code de la pull
+# request. Deux tâches, et aucune ne détient à la fois la règle d'un inconnu, les graines et le droit
+# d'écrire :
+#
+#   juger  : environnement `scenarios-caches` (les graines), `permissions: {}` (aucun droit sur le dépôt).
+#            Retrouve la pull request par l'empreinte du commit, relit tout par l'API (pull request,
+#            fichiers, arbre du commit, octets du blob), refait la forme, refuse lien et fichier trop gros,
+#            lit quota et doublon au registre ; écrit les graines en dernier ; juge dans le conteneur, en
+#            silence et en durée fixe ; ne transmet que le fichier de verdict.
+#   ecrire : droits d'écriture, aucun environnement, aucun secret, n'exécute aucune règle. Ne croit de
+#            `juger` que le fichier de verdict, et du contrôle « forme » que l'empreinte du commit
+#            (`workflow_run.head_sha`). Rattache le verdict au fichier nouveau du dossier du compte au
+#            commit jugé (sous-arbres relus par l'API), relit la pull request ; vérifie empreinte et
+#            référence ; inscrit TOUJOURS l'essai au registre (branche `registre`), même en écart ou en
+#            retard ; efface ensuite la pièce jointe ; fusionne ou ferme ; commente ce qui s'est passé ;
+#            déclenche la publication du site. Ce qui ne peut pas être inscrit arrête le contrôle en erreur.
+#
+# Une seule file pour tout le circuit (jugement puis écriture d'un essai) : `group: jugement`, `queue: max`.
+# Quota et doublon sont lus juste avant de juger, et l'essai précédent est inscrit avant que le suivant ne
+# lise le registre. Les jugements passent donc un par un. Aucun nom de groupe n'est construit à partir d'une
+# valeur de l'événement.
+#
+# Filet : `juger` refuse de juger tant qu'une pièce jointe `verdict` d'un contrôle précédent existe encore
+# (elle n'est effacée qu'après l'inscription). Une écriture qui a planté ou été annulée arrête donc tout le
+# circuit, sans aucun jugement non compté, jusqu'à ce qu'une personne relance la tâche `ecrire` en échec
+# (« Re-run failed jobs ») : l'inscription est idempotente.
+#
+# Jamais de `cache:` (ni `actions/cache`) dans ce contrôle : un cache rempli par une pull request pourrait
+# être relu par une tâche qui a des droits.
+#
+# Valeurs de l'événement : uniquement par `env:`, jamais écrites dans une ligne `run:`.
+# ÉCRIT, NON ÉPROUVÉ : voir docs/mise-en-place-github.md.
+
+name: jugement
+
+on:
+  workflow_run:
+    workflows: [forme]
+    types: [completed]
+
+permissions: {}
+
+concurrency:
+  group: jugement
+  queue: max
+
+env:
+  # Budget de chaque règle (référence, puis candidate) et durée fixe du jugement (2 × budget + marge du
+  # moteur), en secondes :
+  # controle.duree.BUDGET_JUGEMENT et controle.duree.DUREE_JUGEMENT (vérifiés par tests/test_workflows.py).
+  BUDGET_JUGEMENT: "600"
+  DUREE_JUGEMENT: "1500"
+
+jobs:
+  juger:
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion != 'cancelled' &&
+      github.event.workflow_run.conclusion != 'skipped'
+    runs-on: ubuntu-24.04
+    # controle.duree.minutes_de_la_tache() : durée fixe du jugement et marge d'installation (test).
+    timeout-minutes: 40
+    environment: scenarios-caches
+    permissions: {}
+    outputs:
+      verdict: ${{ steps.fin.outputs.verdict }}
+    env:
+      DEPOT: ${{ github.repository }}
+      BRANCHE: ${{ github.event.repository.default_branch }}
+      SHA: ${{ github.event.workflow_run.head_sha }}
+      SERVEUR: ${{ github.server_url }}
+      ID_DEPOT: ${{ github.repository_id }}
+      COURANTE: ${{ github.run_id }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Code de la branche principale
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5.1.0
+        with:
+          persist-credentials: false
+
+      - name: Version de Python (celle de l'image du bac)
+        run: python3 -m controle verifier-python
+
+      # Filet (controle/filet.py) : un verdict d'une exécution précédente de CE contrôle, pas encore inscrit,
+      # arrête le circuit. On part des exécutions de jugement.yml déclenchées par workflow_run (seuls de vrais
+      # jugements, passés par la file unique), jamais de la liste des pièces jointes du dépôt, qu'une copie
+      # peut remplir. Conclusions lues : failure, cancelled, timed_out ; créées depuis 8 jours ; une conclusion
+      # au-delà de la limite de 1 000 résultats de l'API est relue jour par jour. D'abord, auto-contrôle :
+      # l'exécution courante doit passer le même tri, sinon le filet serait vide sans le dire.
+      - name: Aucun verdict antérieur en attente d'inscription
+        run: |
+          J="$RUNNER_TEMP/j"
+          mkdir -p "$J/pieces"
+          gh api "repos/$DEPOT/actions/runs/$COURANTE" > "$J/courante.json"
+          python3 -m controle filet-soi --execution "$J/courante.json" --courante "$COURANTE" --id-depot "$ID_DEPOT" --depot "$DEPOT"
+          fenetre=$(python3 -m controle filet-fenetre)
+          for conclusion in failure cancelled timed_out; do
+            C="$J/executions/$conclusion"
+            mkdir -p "$C"
+            gh api "repos/$DEPOT/actions/workflows/jugement.yml/runs?event=workflow_run&status=$conclusion&created=$fenetre&exclude_pull_requests=true&per_page=100" > "$C/sonde.json"
+            python3 -m controle filet-tranches --sonde "$C/sonde.json" > "$C/tranches.txt"
+            i=0
+            while read -r tranche; do
+              i=$((i + 1))
+              mkdir -p "$C/$i"
+              for page in $(seq 1 10); do
+                gh api "repos/$DEPOT/actions/workflows/jugement.yml/runs?event=workflow_run&status=$conclusion&created=$tranche&exclude_pull_requests=true&per_page=100&page=$page" < /dev/null > "$C/$i/$page.json"
+                python3 -m controle filet-page --page "$C/$i/$page.json" || break
+              done
+            done < "$C/tranches.txt"
+          done
+          python3 -m controle filet-candidats --executions "$J/executions" --id-depot "$ID_DEPOT" --depot "$DEPOT" --courante "$COURANTE" > "$J/candidats.txt"
+          while read -r execution; do
+            gh api "repos/$DEPOT/actions/runs/$execution/artifacts?name=verdict&per_page=100" < /dev/null > "$J/pieces/$execution.json"
+          done < "$J/candidats.txt"
+          python3 -m controle en-attente --executions "$J/executions" --pieces "$J/pieces" --id-depot "$ID_DEPOT" --depot "$DEPOT" --courante "$COURANTE"
+
+      - name: Retrouver la pull request par l'empreinte du commit
+        run: |
+          gh api --paginate --slurp "repos/$DEPOT/pulls?state=open&per_page=100" > "$RUNNER_TEMP/j/pulls.json"
+          python3 -m controle reperer --pulls "$RUNNER_TEMP/j/pulls.json" --sha "$SHA" --depot "$DEPOT" --branche "$BRANCHE" --sorties "$GITHUB_ENV"
+
+      # Fichiers d'abord, pull request ensuite : la tête relue après la liste prouve que la liste est celle du
+      # commit jugé.
+      - name: Fichiers, pull request et commit, relus par l'API
+        if: env.CIRCUIT == 'oui'
+        run: |
+          gh api "repos/$DEPOT/pulls/$NUMERO/files?per_page=3" > "$RUNNER_TEMP/j/fichiers.json"
+          gh api "repos/$DEPOT/pulls/$NUMERO" > "$RUNNER_TEMP/j/pr.json"
+          gh api "repos/$DEPOT/git/commits/$SHA" > "$RUNNER_TEMP/j/commit.json"
+          python3 -m controle soumission --pr "$RUNNER_TEMP/j/pr.json" --fichiers "$RUNNER_TEMP/j/fichiers.json" --commit "$RUNNER_TEMP/j/commit.json" --numero "$NUMERO" --sha "$SHA" --depot "$DEPOT" --branche "$BRANCHE" --defis "$GITHUB_WORKSPACE/defis" --sortie "$RUNNER_TEMP/j/soumission.json" --sorties "$GITHUB_ENV"
+
+      - name: Mode et taille du fichier, dans l'arbre du commit jugé
+        if: env.CIRCUIT == 'oui'
+        run: |
+          gh api "repos/$DEPOT/git/trees/$ARBRE?recursive=1" > "$RUNNER_TEMP/j/arbre.json"
+          python3 -m controle blob --arbre "$RUNNER_TEMP/j/arbre.json" --attendu "$ARBRE" --soumission "$RUNNER_TEMP/j/soumission.json" --sorties "$GITHUB_ENV"
+
+      - name: Octets de la règle (blob vérifié par son empreinte git)
+        if: env.CIRCUIT == 'oui'
+        run: |
+          gh api "repos/$DEPOT/git/blobs/$BLOB" > "$RUNNER_TEMP/j/blob.json"
+          python3 -m controle regle --blob "$RUNNER_TEMP/j/blob.json" --attendu "$BLOB" --sortie "$RUNNER_TEMP/j/regle.py" --sorties "$GITHUB_ENV"
+
+      - name: Registre de la branche de données (quota, doublon, référence)
+        if: env.CIRCUIT == 'oui'
+        run: |
+          git clone --quiet --depth 1 --branch registre --single-branch "$SERVEUR/$DEPOT.git" "$RUNNER_TEMP/j/donnees"
+          python3 -m controle racine --donnees "$RUNNER_TEMP/j/donnees" --racine "$GITHUB_WORKSPACE" --soumission "$RUNNER_TEMP/j/soumission.json" --regle "$RUNNER_TEMP/j/regle.py" --sorties "$GITHUB_ENV"
+
+      # Seulement si l'on juge vraiment : un refus d'avant les graines (forme, doublon, quota) ne tire rien.
+      - name: Image du bac (empreinte lue dans moteur/bac_conteneur.py)
+        if: env.CIRCUIT == 'oui' && env.GRAINES == 'oui'
+        run: docker pull --quiet "$(python3 -m controle image)"
+
+      # Seule étape qui reçoit un secret ; après tous les refus ; jamais si forme, quota ou doublon.
+      - name: Graines cachées (environnement scenarios-caches)
+        if: env.CIRCUIT == 'oui' && env.GRAINES == 'oui'
+        env:
+          GRAINES_ENERGIE: ${{ secrets.GRAINES_ENERGIE }}
+          GRAINES_EAU_2: ${{ secrets.GRAINES_EAU_2 }}
+        run: python3 -m controle graines --racine "$GITHUB_WORKSPACE" --soumission "$RUNNER_TEMP/j/soumission.json"
+
+      # Forme, quota ou doublon (GRAINES=non, écrit par la seule étape « Registre », avant les graines) : le moteur
+      # s'arrête à la forme, au doublon ou au quota, avant tout étage, sans graines ni conteneur (l'image
+      # n'est pas tirée : s'il allait plus loin, il tomberait en panne). Rendu tout de suite ; seul un refus
+      # est admis (`--refus oui`). Sinon : budget et durée fixe.
+      - name: Jugement (silencieux, durée fixe)
+        id: jugement
+        if: env.CIRCUIT == 'oui'
+        run: |
+          mkdir -m 700 "$RUNNER_TEMP/verdict"
+          code=0
+          refus=non
+          if [ "$GRAINES" = "oui" ]; then
+            python3 -m moteur verifier "$DEFI" "$RUNNER_TEMP/j/regle.py" --auteur "$AUTEUR" --etage complet --racine "$GITHUB_WORKSPACE" --sortie "$RUNNER_TEMP/verdict/verdict.json" --silence --budget "$BUDGET_JUGEMENT" --duree-min "$DUREE_JUGEMENT" || code=$?
+          else
+            refus=oui
+            python3 -m moteur verifier "$DEFI" "$RUNNER_TEMP/j/regle.py" --auteur "$AUTEUR" --etage complet --racine "$GITHUB_WORKSPACE" --sortie "$RUNNER_TEMP/verdict/verdict.json" --silence || code=$?
+          fi
+          if [ "$code" -le 1 ] && [ -f "$RUNNER_TEMP/verdict/verdict.json" ]; then
+            python3 -m controle verdict-juge --verdict "$RUNNER_TEMP/verdict/verdict.json" --refus "$refus"
+            echo "verdict=oui" >> "$GITHUB_OUTPUT"
+          else
+            exit 1
+          fi
+
+      - name: Effacer les graines
+        if: always()
+        run: rm -rf "$GITHUB_WORKSPACE/prive"
+
+      - name: Verdict en pièce jointe (seul fichier transmis)
+        if: steps.jugement.outputs.verdict == 'oui'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        with:
+          name: verdict
+          path: ${{ runner.temp }}/verdict/verdict.json
+          retention-days: 7
+          if-no-files-found: error
+
+      - name: Fin
+        id: fin
+        if: steps.jugement.outputs.verdict == 'oui'
+        run: echo "verdict=oui" >> "$GITHUB_OUTPUT"
+
+  ecrire:
+    needs: juger
+    if: needs.juger.outputs.verdict == 'oui'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      actions: write
+    env:
+      DEPOT: ${{ github.repository }}
+      BRANCHE: ${{ github.event.repository.default_branch }}
+      # Le commit jugé vient de l'événement, jamais d'une sortie de `juger`.
+      SHA: ${{ github.event.workflow_run.head_sha }}
+      DEPOT_TETE: ${{ github.event.workflow_run.head_repository.full_name }}
+      BRANCHE_TETE: ${{ github.event.workflow_run.head_branch }}
+      CONTROLE: ${{ github.run_id }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Code de la branche principale
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5.1.0
+        with:
+          persist-credentials: false
+
+      - name: Version de Python (celle de l'image du bac)
+        run: python3 -m controle verifier-python
+
+      - name: Verdict reçu du jugement
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4.3.0
+        with:
+          name: verdict
+          path: ${{ runner.temp }}/verdict
+
+      # Un seul fichier, valide (sinon erreur). Fraîcheur : n'empêche que la fusion, jamais l'inscription.
+      - name: Verdict reçu (un seul fichier, valide)
+        run: |
+          mkdir -p "$RUNNER_TEMP/e/a"
+          python3 -m controle recu --dossier "$RUNNER_TEMP/verdict" --sorties "$GITHUB_ENV"
+
+      # L'essai établi à partir du commit de l'événement, jamais de la pull request : on descend les
+      # sous-arbres soumissions/<défi>/<compte>/ (jamais l'arbre entier d'une branche, qui serait tronqué),
+      # au commit jugé puis sur la branche principale. Un dossier absent est une entrée manquante du parent.
+      - name: Verdict rattaché au fichier du commit jugé
+        run: |
+          A="$RUNNER_TEMP/e/a"
+          gh api "repos/$DEPOT/git/commits/$SHA" > "$A/commit.json"
+          racine=$(python3 -m controle arbre --commit "$A/commit.json" --sha "$SHA")
+          gh api "repos/$DEPOT/git/trees/$racine" > "$A/c0.json"
+          s=$(python3 -m controle descendre --arbre "$A/c0.json" --attendu "$racine" --nom soumissions --obligatoire oui)
+          gh api "repos/$DEPOT/git/trees/$s" > "$A/c1.json"
+          d=$(python3 -m controle descendre --arbre "$A/c1.json" --attendu "$s" --nom "$DEFI_VERDICT" --obligatoire oui)
+          gh api "repos/$DEPOT/git/trees/$d" > "$A/c2.json"
+          c=$(python3 -m controle descendre --arbre "$A/c2.json" --attendu "$d" --nom "$AUTEUR_VERDICT" --casse-libre oui --obligatoire oui)
+          compte=$(python3 -m controle descendre --arbre "$A/c2.json" --attendu "$d" --nom "$AUTEUR_VERDICT" --casse-libre oui --obligatoire oui --rendre nom)
+          gh api "repos/$DEPOT/git/trees/$c" > "$A/c3.json"
+          gh api "repos/$DEPOT/git/ref/heads/$BRANCHE" > "$A/ref.json"
+          mc=$(python3 -m controle ref --ref "$A/ref.json" --branche "$BRANCHE")
+          gh api "repos/$DEPOT/git/commits/$mc" > "$A/mcommit.json"
+          m=$(python3 -m controle arbre --commit "$A/mcommit.json" --sha "$mc")
+          for nom in soumissions "$DEFI_VERDICT" "$compte"; do
+            if [ "$m" != "absent" ]; then
+              gh api "repos/$DEPOT/git/trees/$m" > "$A/m.json"
+              m=$(python3 -m controle descendre --arbre "$A/m.json" --attendu "$m" --nom "$nom")
+            fi
+          done
+          principal=()
+          if [ "$m" != "absent" ]; then
+            gh api "repos/$DEPOT/git/trees/$m" > "$A/m3.json"
+            principal=(--principal "$A/m3.json" --principal-attendu "$m")
+          fi
+          python3 -m controle rattacher --dossier "$RUNNER_TEMP/verdict" --defi-arbre "$A/c2.json" --defi-attendu "$d" --compte-arbre "$A/c3.json" --compte-attendu "$c" "${principal[@]}" --sha "$SHA" --defis "$GITHUB_WORKSPACE/defis" --sortie "$RUNNER_TEMP/e/rattachee.json" --sorties "$GITHUB_ENV"
+
+      - name: Octets relus (données, jamais exécutées)
+        if: env.RATTACHE == 'oui'
+        run: |
+          gh api "repos/$DEPOT/git/blobs/$BLOB" > "$RUNNER_TEMP/e/blob.json"
+          python3 -m controle regle --blob "$RUNNER_TEMP/e/blob.json" --attendu "$BLOB" --sortie "$RUNNER_TEMP/e/regle.py" --sorties "$GITHUB_ENV" --drapeau RATTACHE
+
+      # Garde : un verdict qui ne se rattache pas au commit jugé n'est inscrit sous aucun nom ; la pièce
+      # jointe reste, le circuit s'arrête jusqu'à l'intervention d'une personne.
+      - name: Arrêt si le verdict ne se rattache pas au commit jugé
+        if: env.RATTACHE != 'oui'
+        run: |
+          echo "Verdict non rattaché au commit jugé : rien n'est inscrit, le circuit s'arrête."
+          exit 1
+
+      # La pull request à commenter, même fermée ou avancée depuis le jugement (jamais pour décider).
+      - name: Pull request à commenter
+        run: |
+          gh api "repos/$DEPOT/pulls?state=all&sort=updated&direction=desc&per_page=100" > "$RUNNER_TEMP/e/toutes.json"
+          python3 -m controle a-commenter --pulls "$RUNNER_TEMP/e/toutes.json" --sha "$SHA" --depot "$DEPOT" --depot-tete "$DEPOT_TETE" --branche-tete "$BRANCHE_TETE" --sorties "$GITHUB_ENV"
+
+      - name: Pull request ouverte, tête au commit jugé
+        run: |
+          gh api --paginate --slurp "repos/$DEPOT/pulls?state=open&per_page=100" > "$RUNNER_TEMP/e/pulls.json"
+          python3 -m controle reperer --pulls "$RUNNER_TEMP/e/pulls.json" --sha "$SHA" --depot "$DEPOT" --branche "$BRANCHE" --sorties "$GITHUB_ENV"
+
+      - name: La pull request ne touche toujours que la soumission
+        if: env.CIRCUIT == 'oui'
+        run: |
+          gh api "repos/$DEPOT/pulls/$NUMERO/files?per_page=3" > "$RUNNER_TEMP/e/fichiers.json"
+          gh api "repos/$DEPOT/pulls/$NUMERO" > "$RUNNER_TEMP/e/pr.json"
+          python3 -m controle soumission --pr "$RUNNER_TEMP/e/pr.json" --fichiers "$RUNNER_TEMP/e/fichiers.json" --commit "$RUNNER_TEMP/e/a/commit.json" --numero "$NUMERO" --sha "$SHA" --depot "$DEPOT" --branche "$BRANCHE" --defis "$GITHUB_WORKSPACE/defis" --sortie "$RUNNER_TEMP/e/soumission.json" --sorties "$GITHUB_ENV"
+
+      - name: Branche de données
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5.1.0
+        with:
+          ref: registre
+          path: donnees
+
+      - name: Verdict, empreinte et référence vérifiés ; écriture préparée
+        if: env.CIRCUIT == 'oui' && env.FRAIS == 'oui'
+        run: >-
+          python3 -m controle ecriture
+          --dossier "$RUNNER_TEMP/verdict"
+          --soumission "$RUNNER_TEMP/e/soumission.json"
+          --rattachee "$RUNNER_TEMP/e/rattachee.json"
+          --regle "$RUNNER_TEMP/e/regle.py"
+          --donnees "$GITHUB_WORKSPACE/donnees"
+          --racine "$GITHUB_WORKSPACE"
+          --plan "$RUNNER_TEMP/e/plan.json"
+          --sorties "$GITHUB_ENV"
+
+      # Écart (tête déplacée, pull request fermée ou introuvable, fichier ajouté, référence changée, verdict
+      # en retard) : rien n'est fusionné, l'essai est inscrit quand même. Verdict d'autres octets : erreur.
+      - name: Écart, essai inscrit quand même
+        if: env.CIRCUIT != 'oui' || env.FRAIS != 'oui'
+        run: python3 -m controle ecart --dossier "$RUNNER_TEMP/verdict" --rattachee "$RUNNER_TEMP/e/rattachee.json" --regle "$RUNNER_TEMP/e/regle.py" --plan "$RUNNER_TEMP/e/plan.json" --sorties "$GITHUB_ENV"
+
+      - name: Arrêt si rien n'est à inscrire
+        if: env.PLAN != 'oui'
+        run: |
+          echo "Aucun plan d'inscription : rien n'est inscrit, le circuit s'arrête."
+          exit 1
+
+      # 1. Registre d'abord. Un échec ici arrête tout : ni fusion ni commentaire, et la pièce jointe reste.
+      - name: Inscrire au registre (branche registre)
+        run: |
+          python3 -m controle inscrire --plan "$RUNNER_TEMP/e/plan.json" --dossier "$RUNNER_TEMP/verdict" --regle "$RUNNER_TEMP/e/regle.py" --donnees "$GITHUB_WORKSPACE/donnees"
+          cd "$GITHUB_WORKSPACE/donnees"
+          git add resultats
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --quiet -m "registre : $DEFI"
+          for essai in 1 2 3; do
+            if git push --quiet origin HEAD:registre; then exit 0; fi
+            git pull --quiet --rebase origin registre
+          done
+          exit 1
+
+      # 2. L'essai est inscrit : la pièce jointe est effacée (elle seule arrêterait le circuit suivant).
+      - name: Pièce jointe à effacer
+        run: |
+          gh api "repos/$DEPOT/actions/runs/$CONTROLE/artifacts" > "$RUNNER_TEMP/e/artefacts.json"
+          python3 -m controle artefact --liste "$RUNNER_TEMP/e/artefacts.json" --nom verdict --sorties "$GITHUB_ENV"
+
+      - name: Effacer la pièce jointe
+        run: gh api --method DELETE "repos/$DEPOT/actions/artifacts/$ARTEFACT" > /dev/null
+
+      # 3. Puis fusion, après une dernière relecture de la pull request (ouverte, vers la branche principale,
+      #    tête au commit jugé) ; la requête porte aussi le commit jugé : GitHub refuse si la tête a bougé.
+      - name: Relire la pull request avant de fusionner
+        if: env.CIRCUIT == 'oui' && env.ACTION == 'fusionner'
+        run: |
+          gh api "repos/$DEPOT/pulls/$NUMERO" > "$RUNNER_TEMP/e/pr-avant-fusion.json"
+          python3 -m controle avant-fusion --pr "$RUNNER_TEMP/e/pr-avant-fusion.json" --numero "$NUMERO" --sha "$SHA" --depot "$DEPOT" --branche "$BRANCHE" --sorties "$GITHUB_ENV"
+
+      - name: Fusionner
+        if: env.CIRCUIT == 'oui' && env.ACTION == 'fusionner'
+        run: |
+          python3 -m controle fusion --soumission "$RUNNER_TEMP/e/soumission.json" --sortie "$RUNNER_TEMP/e/fusion.json"
+          if [ "$FUSION" = "oui" ] && gh api --method PUT "repos/$DEPOT/pulls/$NUMERO/merge" --input "$RUNNER_TEMP/e/fusion.json" > /dev/null; then
+            echo "ISSUE=fusionnee" >> "$GITHUB_ENV"
+          else
+            echo "ISSUE=fusion_echouee" >> "$GITHUB_ENV"
+          fi
+
+      - name: Fermer
+        if: env.CIRCUIT == 'oui' && env.ACTION == 'fermer'
+        run: |
+          gh api --method PATCH "repos/$DEPOT/pulls/$NUMERO" -f state=closed > /dev/null
+          echo "ISSUE=fermee" >> "$GITHUB_ENV"
+
+      - name: Ni fusion ni fermeture
+        if: env.CIRCUIT == 'oui' && env.ACTION == 'aucune'
+        run: echo "ISSUE=aucune" >> "$GITHUB_ENV"
+
+      - name: Écart entre le verdict et la pull request
+        if: env.CIRCUIT != 'oui' || env.FRAIS != 'oui'
+        run: echo "ISSUE=ecart" >> "$GITHUB_ENV"
+
+      # 4. Enfin le commentaire, qui dit ce qui s'est réellement passé ; après un écart, la phrase fixe
+      #    (essai compté) ou le refus, dès que la pull request est identifiable (même fermée).
+      - name: Commenter l'écart (essai inscrit)
+        if: env.ISSUE == 'ecart' && env.NUMERO_COMMENTAIRE != ''
+        run: |
+          python3 -m controle commentaire --plan "$RUNNER_TEMP/e/plan.json" --issue ecart --sortie "$RUNNER_TEMP/e/commentaire.json"
+          gh api --method POST "repos/$DEPOT/issues/$NUMERO_COMMENTAIRE/comments" --input "$RUNNER_TEMP/e/commentaire.json" > /dev/null
+
+      - name: Commenter le verdict
+        if: env.ISSUE != '' && env.ISSUE != 'ecart' && env.NUMERO != ''
+        run: |
+          python3 -m controle commentaire --plan "$RUNNER_TEMP/e/plan.json" --issue "$ISSUE" --sortie "$RUNNER_TEMP/e/commentaire.json"
+          gh api --method POST "repos/$DEPOT/issues/$NUMERO/comments" --input "$RUNNER_TEMP/e/commentaire.json" > /dev/null
+
+      # Une fusion ou une écriture faite avec le jeton du contrôle ne déclenche aucun contrôle : on publie.
+      - name: Republier le site
+        run: gh api --method POST "repos/$DEPOT/actions/workflows/site.yml/dispatches" -f ref="$BRANCHE" > /dev/null

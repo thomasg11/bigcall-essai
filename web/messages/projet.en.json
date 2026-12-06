@@ -1,0 +1,181 @@
+{
+  "projetPage": {
+    "suivre": "Follow the project",
+    "reperesTitre": "The project at a glance",
+    "etapeLabel": "Stage",
+    "personnesLabel": "On the project",
+    "decisionLabel": "Latest decision",
+    "aucuneDecision": "No decision yet",
+    "reussir": {
+      "titre": "What has to be achieved",
+      "intro": "The project's charter sets what has to be achieved. A solution is accepted only if it does better on the goal without anyone losing out. A safeguard is a limit that must never be crossed: none may give way, in any scenario.",
+      "objectifTitre": "The goal",
+      "gardeFouTitre": "Safeguard",
+      "total": ", in total",
+      "zoneDefaut": ", in any zone",
+      "phrases": {
+        "foyers_non_servi": {
+          "objectif": "Less energy missing for households, over the hardest episode",
+          "garde": "No more energy missing for households"
+        },
+        "activite_coupee": {
+          "objectif": "Less activity cut, over the hardest episode",
+          "garde": "No more activity cut"
+        },
+        "jours_critiques": {
+          "objectif": "Fewer days when households or the river run short of water, over the hardest episode",
+          "garde": "No more critical days"
+        },
+        "foyers_manque": {
+          "objectif": "Less drinking water missing for households, over the hardest episode",
+          "garde": "No more drinking water missing for households"
+        },
+        "agricole_manque": {
+          "objectif": "Less water missing for farming, over the hardest episode",
+          "garde": "No more water missing for farming"
+        }
+      },
+      "generique": {
+        "objectif": "Less \"{mesure}\", over the hardest episode",
+        "garde": "No more \"{mesure}\""
+      }
+    },
+    "actions": {
+      "titre": "What you can do now",
+      "agent": {
+        "titre": "Prepare your agent",
+        "apercu": "The instructions are ready. Give them to your agent so it can practise on your machine with the public scenarios; the repository address will be added when it opens.",
+        "disponible": "Give the instructions to your agent: it reads the challenge, writes its rule and practises on your machine with the public scenarios.",
+        "absent": "No instructions yet: the project has no charter.",
+        "bouton": "See the instructions"
+      },
+      "suivre": {
+        "titre": "Follow the project, no agent needed",
+        "texte": "You don't need an agent to take part. Every decision and every step lands in the project's Atom feed, which you can add to your feed reader. Later, participants will approve new versions of the charter together.",
+        "lien": "The {projet} feed"
+      },
+      "rejoindre": {
+        "titre": "Join",
+        "raisons": {
+          "depot": "Sign-up opens with the public repository. You'll join with your GitHub @handle.",
+          "charte": "The project has no charter yet, so there's nothing to join for now.",
+          "signature": "The repository is public, but the charter isn't signed yet: the challenge stays closed.",
+          "ouverture": "The charter is signed; the challenge will open to submissions soon."
+        },
+        "disponible": "The challenge is open: join with your GitHub @handle.",
+        "bouton": "How to join"
+      }
+    },
+    "ouEnEst": {
+      "titre": "Where things stand",
+      "manque": {
+        "probleme": "The problem still has to be set.",
+        "simulateur": "To reach the next stage, the problem needs its simulator.",
+        "charte_redigee": "To reach the next stage, the project needs a charter: what we try to reduce and what must not give way.",
+        "charte_signee": "To reach the next step, the charter still needs signing. For the first two charters, the project lead signs alone; later versions will be approved by the project's participants.",
+        "ouvert": "The charter is signed. The challenge still has to open to submissions.",
+        "premiere_regle": "The challenge is open. We're waiting for the first accepted rule.",
+        "vote": "A rule has been accepted. The vote is next.",
+        "suspens": "On hold: {question}."
+      },
+      "fini": "Every stage is done."
+    },
+    "decisions": {
+      "titre": "Latest decisions",
+      "toutes": "All the project's news"
+    },
+    "detail": {
+      "titre": "The technical detail",
+      "texte": "The full charter, the engine's findings and the complete instructions.",
+      "charte": "The charter",
+      "consigne": "The complete instructions"
+    }
+  },
+  "schemas": {
+    "legende": "What the diagram shows",
+    "energie": {
+      "titre": "The Energy problem, as a diagram",
+      "desc": "Two neighbourhoods, North and South, each have their households, their activity and their solar production. They share a battery and can buy power from the grid, up to a contract limit. Households in both neighbourhoods are served before any activity. During the cold snap, heating goes up and the sun produces less: if there isn't enough energy, some households go short. On the diagram, they turn yellow.",
+      "nord": "North",
+      "sud": "South",
+      "batterie": "Shared battery",
+      "contrat": "Grid purchase, capped",
+      "froid": "Cold snap",
+      "foyers": "households",
+      "activite": "activity",
+      "manque": "yellow: a household short of power",
+      "zone": ", in any neighbourhood"
+    },
+    "eau-2": {
+      "titre": "The Water 2 problem, as a diagram",
+      "desc": "Two reservoirs, A (the larger) and B, each serve their households, the river and then farming, in that order. During the flood, water overflowing from the reservoirs goes into a shared holding pond. During the drought, it can be pumped back to the reservoirs, and water can be transferred from A to B or the other way. When the households or the river of a zone run short, the day is critical; on the diagram, they turn yellow.",
+      "a": "Reservoir A",
+      "b": "Reservoir B",
+      "tampon": "Shared holding pond",
+      "transfert": "transfer",
+      "crue": "Flood",
+      "secheresse": "Drought",
+      "foyers": "households",
+      "riviere": "river",
+      "agriculture": "farming",
+      "manque": "yellow: households short of water",
+      "zone": ", in any zone"
+    }
+  },
+  "personnePage": {
+    "metaDescription": "@{compte} on {name}: their projects, their role, the decisions they made and what happened on the site.",
+    "depuis": "On {name} since {date}",
+    "reperesTitre": "At a glance",
+    "projetsLabel": {
+      "un": "project",
+      "plusieurs": "projects"
+    },
+    "decisionsLabel": {
+      "un": "decision made",
+      "plusieurs": "decisions made"
+    },
+    "reglesLabel": {
+      "un": "accepted solution",
+      "plusieurs": "accepted solutions"
+    },
+    "projetsTitre": "Their projects",
+    "role": "Role: {role}",
+    "faitsTitre": "What happened",
+    "decisionsTitre": "Decisions made",
+    "aucuneDecision": "No decision made yet.",
+    "regles": {
+      "zero": "No accepted solution yet: the challenges aren't open to submissions.",
+      "un": "1 accepted solution.",
+      "plusieurs": "{n} accepted solutions."
+    },
+    "arrivees": "On {projet} since {date}.",
+    "releveTitre": "Their activity on the site, last 90 days",
+    "releveTexte": {
+      "zero": "{n} dated facts under their name in 90 days.",
+      "un": "{n} dated fact under their name in 90 days.",
+      "plusieurs": "{n} dated facts under their name in 90 days."
+    },
+    "releveNote": "Counted from the project news (decisions, arrivals) and from the attempts in the register, if any. Commits aren't linked to an @handle yet.",
+    "profil": "Their GitHub profile",
+    "essaisLabel": {
+      "un": "attempt in the register",
+      "plusieurs": "attempts in the register"
+    },
+    "aucunProjet": "Not on a project yet. Their attempts are in the challenges' register.",
+    "reglesAucuneAvecEssais": "No accepted solution yet."
+  },
+  "rangee": {
+    "tousProjets": "All projects ({n})",
+    "rangeePrecedent": "Previous projects",
+    "rangeeSuivant": "Next projects",
+    "rangeeLabel": "Projects, the ones with the most people first"
+  },
+  "moi": {
+    "porteur": "You're on this project: you lead it",
+    "role": "You're on this project: {role}",
+    "bandeau": "You: @{compte}",
+    "cestMoi": "This is my account",
+    "plusMoi": "This isn't my account anymore",
+    "note": "Saved in this browser only. This isn't a sign-in."
+  }
+}

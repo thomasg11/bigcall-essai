@@ -1,0 +1,433 @@
+{
+  "meta": {
+    "title": "{name} : les projets, qui les porte, ce qui se décide",
+    "description": "Le tableau de bord des projets de {name} : combien de personnes sur chacun, comment il avance, qui fait quoi et ce qui a été décidé."
+  },
+  "langue": {
+    "code": "FR",
+    "nom": "Français",
+    "lireDans": "Lire cette page en français",
+    "choisir": "Lire en français",
+    "bascule": "Langue"
+  },
+  "avertissement": "Défis fictifs. Aucun résultat n'est un conseil pour un réseau réel.",
+  "evitement": "Aller au contenu",
+  "nav": {
+    "label": "Menu principal",
+    "accueil": "{name}, accueil",
+    "projets": "Projets",
+    "personnes": "Personnes",
+    "nouvelles": "Nouvelles",
+    "principe": "Le principe",
+    "apropos": "À propos"
+  },
+  "defis": {
+    "titres": {},
+    "objectif": "{sens} de {mesure} dans {agregat}",
+    "gardeFou": "{mesure} : aucune hausse {portee}, quel que soit le scénario",
+    "sens": {
+      "moins": "moins",
+      "plus": "plus"
+    },
+    "agregats": {
+      "pire_episode": "le pire épisode"
+    },
+    "mesures": {
+      "jours_critiques": "jours critiques",
+      "foyers_non_servi": "énergie qui manque aux foyers",
+      "activite_coupee": "activité coupée",
+      "foyers_manque": "eau potable qui manque aux foyers",
+      "agricole_manque": "eau qui manque à l'agriculture"
+    },
+    "portees": {
+      "zone": "dans une zone",
+      "total": "sur l'ensemble des zones"
+    }
+  },
+  "consigne": {
+    "titre": "La consigne pour ton agent : {titre}",
+    "apercu": "Aperçu, disponible à l'ouverture du dépôt",
+    "explication": "Le dépôt n'est pas encore public. Voici ce que tu diras à ton agent quand il le sera ; les fichiers cités s'y trouveront.",
+    "copier": "Copier la consigne",
+    "copie": "Consigne copiée",
+    "repli": "Le presse-papiers a refusé. Le texte est sélectionné : copie-le avec Cmd+C ou Ctrl+C.",
+    "fermer": "Fermer",
+    "fermerAide": "Échap ferme aussi ce panneau.",
+    "modele": [
+      "Défi « {titre} » de {name}. C'est un défi fictif : rien n'y décrit un réseau réel.",
+      "",
+      "Le but : {objectif}.",
+      "Ta règle n'est admise que si elle améliore ce pire épisode sans faire céder aucun garde-fou, dans aucune zone d'aucun scénario :",
+      "{gardes}",
+      "",
+      "Écris un seul fichier Python avec une fonction def decider(etat), qui reçoit l'état du jour et rend l'action du jour au format décrit dans defis/{defi}/README.md.",
+      "Entraîne-toi sur les scénarios publics (publics() dans defis/{defi}/scenarios.py) avec le simulateur du défi, et compare tes résultats à ceux du témoin (defis/{defi}/temoin.py).",
+      "La vérification rejoue aussi des scénarios cachés : n'ajuste pas ta règle aux seuls scénarios publics.",
+      "À la fin, explique-moi ce que fait ta règle et où elle fait mieux que le témoin."
+    ]
+  },
+  "principe": {
+    "titre": "Le principe",
+    "fonctionnementTitre": "Comment ça marche",
+    "enonce": "Une règle est admise si elle améliore le pire épisode et qu'aucun garde-fou ne cède, dans aucune zone d'aucun scénario. Autrement dit, personne n'y perd. Le moteur rend un constat ; la décision revient à des personnes.",
+    "intro": "Voici le fonctionnement prévu. Tu peux y prendre part de deux façons : chercher une solution avec ton agent de code, ou suivre un projet sans agent et, plus tard, approuver ses chartes avec les autres participants. Ce qui n'existe pas encore est signalé.",
+    "pasEncore": "Pas encore en place",
+    "etapes": [
+      {
+        "titre": "Ton agent travaille chez toi",
+        "texte": "Il lit le défi, écrit sa règle et s'entraîne sur les scénarios publics, sur ta machine.",
+        "pret": true
+      },
+      {
+        "titre": "Tu soumets sur GitHub",
+        "texte": "Par une pull request. L'auteur affiché, c'est ton @compte GitHub.",
+        "pret": false
+      },
+      {
+        "titre": "Le moteur vérifie et publie le constat",
+        "texte": "Il rejoue ta règle dans chaque zone de chaque scénario. Avec GitHub, il tournera sur une machine jetable, et une règle admise sera fusionnée automatiquement, ce qui ne veut pas dire adoptée.",
+        "pret": true
+      },
+      {
+        "titre": "Des personnes décident",
+        "texte": "Une règle admise respecte la charte ; reste à décider de l'adopter. Aujourd'hui, le porteur du projet décide seul. Plus tard, toute nouvelle charte ou nouvelle version d'une charte sera approuvée par les participants du projet.",
+        "pret": false
+      }
+    ],
+    "porteeTitre": "Ce que veut dire « personne n'y perd »",
+    "portee": [
+      "Sur un problème mesurable, une solution n'est admise que si personne n'y perd. C'est ce que le moteur vérifie, scénario par scénario.",
+      "Sur une question de société, toute option fait des gagnants et des perdants. Là, on montrera qui y gagne et qui y perd, et ce sont des personnes qui trancheront.",
+      "Aujourd'hui, seuls des projets mesurables existent."
+    ]
+  },
+  "appris": {
+    "titre": "Ce qu'on a déjà appris",
+    "bilan": "Cinq expériences sur l'eau, et aucune n'a gagné.",
+    "lecon": "Un total peut masquer une aggravation.",
+    "explication": "Dans la cinquième expérience, le déficit total d'eau potable de la zone A reste à 138 : le total ne montre pas que le pire épisode s'aggrave, de 81 à 83. C'est pourquoi l'objectif de chaque défi porte sur le pire épisode.",
+    "figureTitre": "Zone A, cinquième expérience : déficit d'eau potable",
+    "total": "Au total",
+    "pire": "Dans le pire épisode",
+    "avant": "avant",
+    "apres": "après",
+    "egal": "inchangé",
+    "hausse": "+2, plus dur",
+    "source": "Défi fictif sur l'eau, aujourd'hui archivé.",
+    "echelle": "Même échelle sur les deux lignes : une graduation vaut une unité.",
+    "grapheResume": "Au total, 138 avant et 138 après : inchangé. Dans le pire épisode, 81 avant et 83 après : deux de plus."
+  },
+  "results": {
+    "metaTitle": "Résultats · {name}",
+    "metaDescription": "Le constat du moteur de vérification, défi par défi : la charte, la référence à battre et chaque verdict.",
+    "titre": "Résultats",
+    "intro": "Chaque règle soumise est rejouée face à la référence du défi. Cette page montre le constat zone par zone : où la règle fait mieux, où elle fait pire, et de combien. Elle ne classe personne. Une règle conforme à la charte passe ensuite au vote : ce sont des personnes qui décident.",
+    "sommaire": "Aller à un défi",
+    "absentTitre": "Pas encore de résultats",
+    "absentTexte": "Les résultats arriveront avec le premier défi ouvert.",
+    "aucunDefi": "Aucun défi à montrer.",
+    "etat": {
+      "ouvert": "Ouvert aux soumissions",
+      "ferme": "Fermé aux soumissions",
+      "nonSignee": "Charte non signée",
+      "epuise": "Défi épuisé"
+    },
+    "epuiseTexte": "La référence a atteint le plancher de l'objectif : aucune règle ne peut plus faire mieux. La suite se décide entre personnes, par une nouvelle version de la charte.",
+    "charte": {
+      "titre": "La charte",
+      "version": "Version {version}.",
+      "signee": "Signée par {qui}.",
+      "nonSignee": "Pas encore signée.",
+      "objectif": "Objectif",
+      "priorites": "Ordre de priorité",
+      "gardeFous": "Garde-fous",
+      "refus": "Ce qu'on refuse",
+      "objectifPire": "Réduire le pire épisode (la valeur la plus haute sur l'ensemble des scénarios) de {mesure}, {zone}.",
+      "objectifAutre": "{sens} : {agregat} de {mesure}, {zone}.",
+      "nonPrecise": "Non précisé.",
+      "gardeFou": "mesure : {mesure}, {portee}.",
+      "porteeZone": "zone par zone. Aucune zone ne doit reculer, dans aucun scénario",
+      "porteeTotal": "sur le total des zones. Ce total ne doit augmenter dans aucun scénario"
+    },
+    "reference": {
+      "titre": "La référence à battre",
+      "temoin": "Le témoin, la règle de départ du défi, tant qu'aucune règle n'a été jugée conforme.",
+      "regle": "La dernière règle conforme à la charte, empreinte {empreinte}."
+    },
+    "credits": {
+      "titre": "Crédits",
+      "aucun": "Aucun crédit pour l'instant.",
+      "un": "{auteur}, 1 règle conforme",
+      "plusieurs": "{auteur}, {n} règles conformes"
+    },
+    "compteurs": {
+      "titre": "Essais inscrits au registre",
+      "promue": "conformes à la charte",
+      "rejetée": "non conformes",
+      "forme": "refusés à la forme",
+      "doublon": "déjà jugés (doublons)",
+      "quota": "au-delà du quota du jour",
+      "écartée": "écartés : la pull request avait changé avant l'inscription"
+    },
+    "verdicts": {
+      "titre": "Verdicts ({n})",
+      "ordre": "Du plus récent au plus ancien.",
+      "aucun": "Aucun verdict pour l'instant.",
+      "pourquoiEpuise": "Le défi est épuisé. Aucune règle ne sera plus jugée sans une nouvelle version de la charte.",
+      "pourquoiOuvert": "Le défi est ouvert aux soumissions. La première règle jugée apparaîtra ici.",
+      "pourquoiFerme": "Le défi est fermé aux soumissions. Aucune règle ne peut être jugée tant qu'il n'est pas ouvert.",
+      "pourquoiNonSignee": "Le défi est fermé et sa charte n'est pas encore signée. Une règle ne peut être jugée qu'une fois la charte signée et le défi ouvert."
+    },
+    "statut": {
+      "promue": "Conforme à la charte, à soumettre au vote",
+      "rejetée": "Non conforme à la charte"
+    },
+    "meta": {
+      "auteur": "Par {auteur}, le {date}.",
+      "faceTemoin": "Règle {empreinte}, face au témoin.",
+      "faceRegle": "Règle {empreinte}, face à la règle {reference}."
+    },
+    "nonReproductible": {
+      "titre": "Rejetée : deux rejeux de la même règle ont donné des résultats différents.",
+      "note": "Avant toute promotion, la règle est rejouée une seconde fois sur chaque suite, et les deux rejeux doivent rendre exactement les mêmes bilans. L'écart peut venir de n'importe quel étage ; les étages ci-dessous gardent ce qu'ils avaient dit."
+    },
+    "etages": {
+      "public": "Étage public",
+      "cache": "Étage caché",
+      "reserve": "Étage de réserve",
+      "admise": "admise",
+      "nonAdmise": "non admise : {motif}",
+      "confirmee": "confirmée",
+      "nonConfirmee": "non confirmée",
+      "nonJoue": "non joué",
+      "arret": "La vérification s'est arrêtée avant cet étage.",
+      "publicNote": "Scénarios publics : tous les chiffres sont montrés.",
+      "secret": "Les scénarios de cet étage restent secrets, pour qu'aucune règle ne soit taillée sur mesure pour eux. Le verdict ne publie que l'admission, le motif et les garde-fous cédés, sans aucun chiffre.",
+      "muette": "La réserve ne fait que confirmer. Elle dit seulement si la règle y tient : ni motif, ni zone, ni chiffre. Si elle en disait plus, chaque essai renseignerait sur ses scénarios et on pourrait l'apprendre comme une seconde suite cachée.",
+      "rejet": "Rejet à l'exécution",
+      "rejetScenario": "scénario {scenario}",
+      "rejetJour": "jour {jour}",
+      "raison": "Raison : {raison}"
+    },
+    "motifs": {
+      "objectif non réduit": "objectif non réduit : la règle ne fait pas mieux que la référence",
+      "garde-fou": "un garde-fou a cédé",
+      "rejet à l'exécution": "rejet à l'exécution",
+      "délai": "délai dépassé",
+      "erreur de la règle": "erreur de la règle",
+      "erreur du simulateur": "erreur du simulateur"
+    },
+    "cedes": {
+      "public": "Garde-fou « {garde} » cédé : {lieu}, scénario {scenario}, {avant} → {apres} ({ecart}, pire)",
+      "cache": "Garde-fou « {garde} » cédé : {lieu}"
+    },
+    "lieux": {
+      "toutes": "toutes zones",
+      "total": "total des zones"
+    },
+    "objectifLu": "Objectif, pire épisode de {mesure} ({zone}) :",
+    "objectifValeurs": "référence {reference} → candidat {candidat}",
+    "bilan": {
+      "titre": "Bilan public par zone.",
+      "legende": "Chaque case donne la référence, puis le candidat, puis l'écart. L'objectif se juge sur le pire épisode, donné plus haut, pas case par case. « Mieux » ou « pire » n'apparaît que là où un garde-fou juge : dans chaque zone pour un garde-fou de zone, sur la ligne « total des zones » pour un garde-fou de total. Les autres écarts sont donnés sans jugement.",
+      "sansCandidat": "La règle n'a pas terminé ses scénarios : seule la référence a un bilan.",
+      "indice": "Le tableau défile vers la droite.",
+      "region": "Bilan public par zone, défile horizontalement",
+      "entete": "Mesure et zone",
+      "juge": "garde-fou {noms}",
+      "cite": "« {nom} »",
+      "manque": "—"
+    },
+    "sens": {
+      "mieux": "mieux",
+      "pire": "pire",
+      "égal": "égal"
+    },
+    "fuseau": "heure UTC",
+    "nomsCharte": {},
+    "voirProjets": "Voir les projets"
+  },
+  "racine": {
+    "choisir": "Choisis ta langue."
+  },
+  "introuvable": {
+    "titre": "Page introuvable",
+    "texte": "Cette adresse ne mène à aucune page.",
+    "retour": "Retour à l'accueil"
+  },
+  "bandeau": {
+    "label": "Dernière nouvelle"
+  },
+  "accueil": {
+    "accroche": [
+      "Nobody loses.",
+      "People decide."
+    ],
+    "intro": "Des problèmes qu'on fait avancer en public. Avec un agent de code, tu cherches une solution que le moteur vérifie ; sans agent, tu suis un projet, et plus tard tu prendras part aux décisions.",
+    "compteursTitre": "Le tableau en chiffres",
+    "compteurs": {
+      "projets": {
+        "un": "projet",
+        "plusieurs": "projets"
+      },
+      "participants": {
+        "un": "participant",
+        "plusieurs": "participants"
+      },
+      "decisions": {
+        "un": "décision prise",
+        "plusieurs": "décisions prises"
+      }
+    },
+    "projetsTitre": "Projets",
+    "projetsIntro": "Choisis celui que tu veux suivre ou rejoindre. Chaque carte dit où il en est, qui est dessus et ce qui s'y est décidé en dernier. La charte d'un projet fixe ce qu'on cherche à améliorer et ce qui ne doit jamais empirer.",
+    "nouvellesTitre": "Ce qui s'est passé",
+    "toutesNouvelles": "Toutes les nouvelles",
+    "personnesTitre": "Qui est là",
+    "toutesPersonnes": "Toutes les personnes"
+  },
+  "etapes": {
+    "titre": "Étapes du projet",
+    "position": "Étape {n} sur {total} : {etape}",
+    "terminees": "Toutes les étapes sont franchies.",
+    "franchie": "franchie",
+    "enCours": "en cours",
+    "aVenir": "à venir",
+    "noms": {
+      "probleme": "Problème posé",
+      "simulateur": "Simulateur",
+      "charte_redigee": "Charte rédigée",
+      "charte_signee": "Charte signée",
+      "ouvert": "Ouvert",
+      "premiere_regle": "Première solution admise",
+      "vote": "Vote"
+    },
+    "courantes": {
+      "probleme": "Problème à poser",
+      "simulateur": "Simulateur à construire",
+      "charte_redigee": "Charte à rédiger",
+      "charte_signee": "Charte à signer",
+      "ouvert": "Ouverture aux soumissions",
+      "premiere_regle": "En attente d'une première solution admise",
+      "vote": "Vote à organiser"
+    }
+  },
+  "activite": {
+    "titre": "Activité sur 30 jours",
+    "resume": {
+      "zero": "Aucun commit en 30 jours.",
+      "un": "1 commit en 30 jours.",
+      "plusieurs": "{n} commits en 30 jours."
+    },
+    "pic": "Jour le plus actif : {date} ({n}).",
+    "indisponible": "Activité indisponible : l'historique git n'a pas pu être lu à la construction.",
+    "source": "Commits qui touchent les dossiers du projet."
+  },
+  "carte": {
+    "personnes": {
+      "zero": "Personne pour l'instant",
+      "un": "1 personne",
+      "plusieurs": "{n} personnes"
+    },
+    "derniereDecision": "Dernière décision",
+    "derniereNouvelle": "Dernière nouvelle",
+    "rien": "Rien de noté pour l'instant.",
+    "ouvrir": "Ouvrir {projet}",
+    "rejoindre": "Rejoindre"
+  },
+  "types": {
+    "decision": "Décision",
+    "cap": "Changement de cap",
+    "etape": "Étape",
+    "arrivee": "Arrivée"
+  },
+  "nouvelle": {
+    "par": "par",
+    "site": "Tout le site",
+    "arrivee": "{qui} rejoint {projet} comme {role}."
+  },
+  "nouvelles": {
+    "titre": "Nouvelles",
+    "metaDescription": "Ce qui a été décidé, les changements de cap, les étapes franchies et les arrivées, projet par projet.",
+    "intro": "Ce qui a été décidé, ce qui a changé de cap, les étapes franchies et les arrivées. Du plus récent au plus ancien.",
+    "filtre": "Montrer",
+    "tout": "Tout",
+    "aucune": "Rien de noté ici pour l'instant."
+  },
+  "personnes": {
+    "titre": "Contributeurs",
+    "metaDescription": "Les personnes qui participent à un projet ou ont un essai au registre, par ordre d'arrivée : @compte GitHub, rôle, décisions prises et solutions admises.",
+    "intro": "Chaque personne apparaît par ordre d'arrivée, avec son @compte GitHub, ses projets, son rôle, les décisions qu'elle a prises et ses solutions admises. Pas de points, pas de classement.",
+    "role": "{role} sur {projet}",
+    "depuis": "Depuis le {date}",
+    "decisions": {
+      "zero": "Aucune décision",
+      "un": "1 décision",
+      "plusieurs": "{n} décisions"
+    },
+    "activite": "Activité de ses projets sur 30 jours",
+    "regles": {
+      "zero": "Aucune solution admise",
+      "un": "1 solution admise",
+      "plusieurs": "{n} solutions admises"
+    },
+    "essais": {
+      "zero": "Aucun essai",
+      "un": "1 essai inscrit au registre",
+      "plusieurs": "{n} essais inscrits au registre"
+    },
+    "sansProjet": "Sur aucun projet pour l'instant"
+  },
+  "projet": {
+    "filAriane": "Fil d'Ariane",
+    "quiTitre": "Qui est dessus, qui fait quoi",
+    "decisionsPrises": {
+      "zero": "aucune décision ici",
+      "un": "1 décision ici",
+      "plusieurs": "{n} décisions ici"
+    },
+    "etapesTitre": "Où en est le projet",
+    "suspens": "En attente : {question}.",
+    "journalTitre": "Décisions et changements de cap",
+    "journalVide": "Aucune décision propre à ce projet pour l'instant.",
+    "concretTitre": "Le concret",
+    "concretIntro": "La charte telle qu'elle est écrite, les verdicts du moteur et la consigne à donner à ton agent.",
+    "verdictsTitre": "Charte et verdicts",
+    "sansVerdicts": "Aucun verdict pour l'instant : le défi n'est pas encore ouvert aux soumissions.",
+    "agentTitre": "La consigne pour ton agent",
+    "agentTexte": "Un aperçu de ce que tu diras à ton agent. Elle servira à l'ouverture du dépôt.",
+    "agentBouton": "Voir la consigne",
+    "sansDefi": "Ce projet n'a pas encore de défi mesurable."
+  },
+  "projets": {
+    "titre": "Projets",
+    "metaDescription": "Les projets de {name} : où ils en sont, qui est dessus, ce qui s'y est décidé."
+  },
+  "rejoindre": {
+    "titre": "Rejoindre {projet}",
+    "pasEncore": "On ne peut pas encore s'inscrire : le dépôt n'est pas public.",
+    "comment": "Quand il le sera, tu rejoindras avec ton @compte GitHub. Ton nom apparaîtra alors parmi les personnes du projet, avec ce que tu y fais.",
+    "dejaTitre": "Ce que tu peux déjà faire",
+    "lireCharte": "Lire la charte du projet",
+    "preparer": "Préparer ton agent avec la consigne",
+    "fermer": "Fermer",
+    "fermerAide": "Échap ferme aussi ce panneau.",
+    "ouvert": "Le dépôt est public. Pour rejoindre ce projet, envoie la demande par le formulaire GitHub : ton @compte sera ajouté aux personnes du projet, publiquement.",
+    "formulaire": "Ouvrir le formulaire « Rejoindre » sur GitHub",
+    "soumettre": "Lire comment soumettre une règle"
+  },
+  "principePage": {
+    "metaDescription": "Le principe de {name} : une règle n'est admise que si personne n'y perd, puis des personnes décident. Comment ça marche, et ce qu'on a déjà appris."
+  },
+  "pied": {
+    "releve": "Relevé du {date}. Le site se reconstruit à chaque changement du dépôt.",
+    "plan": "Plan du site",
+    "tousProjets": "Tous les projets",
+    "toutesNouvelles": "Toutes les nouvelles",
+    "flux": "Flux Atom",
+    "liens": "Suivre {name}",
+    "fluxIcone": "Flux Atom des nouvelles",
+    "copyright": "© {annee} {name}",
+    "parQui": "Un projet de"
+  }
+}

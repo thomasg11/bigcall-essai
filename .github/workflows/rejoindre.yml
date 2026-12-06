@@ -1,0 +1,81 @@
+# Contrôle « rejoindre » (docs-brain/specs/etape-github.md, 5.7 et 10).
+#
+# Déclenché à l'ouverture d'une demande portant l'étiquette `rejoindre` (posée par le formulaire
+# .github/ISSUE_TEMPLATE/rejoindre.yml). Le corps de la demande est du texte libre, modifiable, et le
+# formulaire peut être contourné : la demande est lue dans le fichier de l'événement ($GITHUB_EVENT_PATH) par
+# `python3 -m controle rejoindre`, le projet validé contre les dossiers de `projets/`, le compte lu dans
+# l'événement. Aucune valeur de l'événement n'apparaît dans une ligne `run:`.
+#
+# Les participants sont écrits sur la branche de données `registre` (`participants/<projet>.json`), jamais
+# sur la branche principale, protégée. Le contrôle `site` relit cette liste (`python3 -m controle participants`).
+# Jamais de `cache:` (ni `actions/cache`) dans ce contrôle : un cache rempli par une pull request pourrait
+# être relu par une tâche qui a des droits.
+# ÉCRIT, NON ÉPROUVÉ : voir docs/mise-en-place-github.md.
+
+name: rejoindre
+
+on:
+  issues:
+    types: [opened]
+
+permissions: {}
+
+concurrency:
+  group: rejoindre
+  queue: max
+
+jobs:
+  rejoindre:
+    if: contains(github.event.issue.labels.*.name, 'rejoindre')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      issues: write
+      actions: write
+    env:
+      DEPOT: ${{ github.repository }}
+      BRANCHE: ${{ github.event.repository.default_branch }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Code de la branche principale
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5.1.0
+        with:
+          persist-credentials: false
+
+      - name: Version de Python
+        run: python3 -m controle verifier-python
+
+      - name: Branche de données
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5.1.0
+        with:
+          ref: registre
+          path: donnees
+
+      - name: Lire la demande (fichier de l'événement)
+        run: |
+          mkdir -p "$RUNNER_TEMP/r"
+          python3 -m controle rejoindre --evenement "$GITHUB_EVENT_PATH" --projets "$GITHUB_WORKSPACE/projets" --donnees "$GITHUB_WORKSPACE/donnees" --jour "$(date -u +%F)" --commentaire "$RUNNER_TEMP/r/commentaire.json" --sorties "$GITHUB_ENV"
+
+      - name: Écrire les participants (branche registre)
+        if: env.AJOUT == 'oui'
+        run: |
+          cd "$GITHUB_WORKSPACE/donnees"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add participants
+          git commit --quiet -m "participants"
+          for essai in 1 2 3; do
+            if git push --quiet origin HEAD:registre; then exit 0; fi
+            git pull --quiet --rebase origin registre
+          done
+          exit 1
+
+      - name: Répondre et fermer la demande
+        run: |
+          gh api --method POST "repos/$DEPOT/issues/$NUMERO/comments" --input "$RUNNER_TEMP/r/commentaire.json" > /dev/null
+          gh api --method PATCH "repos/$DEPOT/issues/$NUMERO" -f state=closed > /dev/null
+
+      - name: Republier le site
+        if: env.AJOUT == 'oui'
+        run: gh api --method POST "repos/$DEPOT/actions/workflows/site.yml/dispatches" -f ref="$BRANCHE" > /dev/null

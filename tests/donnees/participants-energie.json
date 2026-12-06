@@ -1,0 +1,28 @@
+{
+  "participants": [
+    {
+      "compte": "tom06700",
+      "role": {
+        "fr": "porteur du projet",
+        "en": "project lead"
+      },
+      "arrivee": "2026-12-04"
+    },
+    {
+      "compte": "Ada-Lovelace",
+      "role": {
+        "fr": "participant",
+        "en": "participant"
+      },
+      "arrivee": "2026-12-05"
+    },
+    {
+      "compte": "grace-hopper",
+      "role": {
+        "fr": "participant",
+        "en": "participant"
+      },
+      "arrivee": "2026-12-07"
+    }
+  ]
+}

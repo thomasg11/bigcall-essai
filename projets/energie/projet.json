@@ -1,0 +1,23 @@
+{
+  "slug": "energie",
+  "ordre": 1,
+  "type": "mesurable",
+  "titre": { "fr": "Énergie", "en": "Energy" },
+  "probleme": {
+    "fr": "Passer une vague de froid sans laisser un seul foyer manquer d'énergie.",
+    "en": "Get through a cold snap without leaving a single household short of power."
+  },
+  "resume": {
+    "fr": "Deux quartiers, une batterie partagée et un contrat d'achat limité. Il faut passer une vague de froid sans laisser de foyers sans énergie.",
+    "en": "Two neighbourhoods, one shared battery and a capped supply contract. Get through a cold snap without leaving any household short of power."
+  },
+  "defi": "energie",
+  "en_suspens": null,
+  "participants": [
+    {
+      "compte": "tom06700",
+      "role": { "fr": "porteur du projet", "en": "project lead" },
+      "arrivee": "2026-12-04"
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+/* Menus Personnes et À propos, bandeau du haut, pages des menus, couleurs des compteurs, survol des cartes. */
+
+/* --- couleurs de catégorie : seulement le chiffre significatif des trois compteurs de l'accueil --------
+   Nommées par leur sens. Teintes tirées de la palette Okabe-Ito (lisible par les daltoniens), éclaircies
+   pour le graphite : bleu ciel d'oscilloscope, rose-violet, et le jaune des décisions. Contraste ≥ 8:1 sur
+   le fond et sur la plaque. Elles ne marquent jamais un état ; le libellé sous le chiffre porte le sens. */
+:root {
+  --cat-projets: #6cc4f5;
+  --cat-personnes: #e8a0cf;
+  --cat-decisions: var(--signal);
+}
+.compteur-projets .tambour:not(.tambour-zero) { color: var(--cat-projets); }
+.compteur-personnes .tambour:not(.tambour-zero) { color: var(--cat-personnes); }
+.compteur-decisions .tambour:not(.tambour-zero) { color: var(--cat-decisions); }
+
+/* --- navigation et menus déroulants (<details>) ---------------------------------------------------- */
+.nav > ul { align-items: center; }
+.nav li { position: relative; }
+.nav-lien, .menu-bouton { display: inline-flex; align-items: center; gap: .375rem; min-height: 2.75rem; padding: 0 .75rem;
+  color: var(--texte-2); text-decoration: none; font-weight: 500; cursor: pointer; transition: color .16s ease-out; }
+.nav-lien:hover, .menu-bouton:hover, .menu[open] > .menu-bouton { color: var(--texte); }
+.nav-lien[aria-current="page"], .menu-dedans > .menu-bouton { color: var(--texte); text-decoration: underline 2px var(--signal); text-underline-offset: .5em; }
+.menu-bouton { list-style: none; border-radius: 4px; }
+.menu-bouton::-webkit-details-marker { display: none; }
+.menu-chevron { fill: none; stroke: currentColor; stroke-width: 1.5; transition: transform .16s ease-out; }
+.menu[open] .menu-chevron { transform: rotate(180deg); }
+.menu-liste { position: absolute; z-index: 25; top: calc(100% + .375rem); left: 0; width: min(22rem, calc(100vw - 2rem)); list-style: none;
+  margin: 0; padding: .375rem; display: grid; gap: .125rem; background: var(--plaque); border: 1px solid var(--trait-fort); border-radius: var(--rayon); }
+.nav > ul > li:last-child .menu-liste { left: auto; right: 0; }
+/* Pont invisible sur l'écart entre le bouton et le panneau : la souris y passe sans quitter le menu. */
+.menu-liste::before { content: ""; position: absolute; left: 0; right: 0; top: -.5rem; height: .5rem; }
+.menu-entree { display: grid; gap: .125rem; min-height: 2.75rem; padding: .625rem .75rem; border-radius: 4px; text-decoration: none; }
+.menu-entree:hover { background: var(--plaque-2); }
+.menu-titre { font-weight: 600; color: var(--texte); }
+.menu-desc { color: var(--texte-2); font-size: .875rem; line-height: 1.4; }
+.menu-entree[aria-current="page"] .menu-titre { text-decoration: underline 2px var(--signal); text-underline-offset: .3em; }
+
+/* --- bandeau du haut : personnes sur les projets, rejoindre, dernières arrivées --------------------- */
+.bandeau { border-bottom: 1px solid var(--trait); background: var(--plaque); font-size: .9375rem; }
+.bandeau-ligne { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.5rem; padding-block: .375rem; }
+.bandeau-compte { font-weight: 600; }
+.bandeau-rejoindre { color: var(--texte-2); }
+.bandeau-rejoindre a { display: inline-flex; align-items: center; min-height: 2.75rem; margin-block: -.75rem; color: var(--texte); font-weight: 600; }
+.bandeau-arrivees { list-style: none; padding: 0; margin-left: auto; display: flex; gap: 1.25rem; }
+.arrivee { display: inline-flex; align-items: center; gap: .5rem; white-space: nowrap; }
+.arrivee time { color: var(--texte-2); }
+
+/* --- accueil : la dernière nouvelle sous l'accroche ------------------------------------------------- */
+.hero-nouvelle { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .75rem; max-width: var(--mesure); }
+.hero-nouvelle-label { color: var(--signal); font-weight: 600; }
+.hero-nouvelle time { color: var(--texte-2); font-size: .9375rem; }
+.hero-nouvelle a { display: inline-flex; align-items: center; min-height: 2.75rem; margin-block: -.75rem; }
+
+/* --- pages : ce que c'est, soutiens, connecter ton agent, suivre ----------------------------------- */
+.apropos { display: grid; max-width: 52rem; }
+.apropos-bloc { display: grid; gap: .75rem; padding-block: 2rem; border-top: 1px solid var(--trait); }
+.apropos-bloc:first-child { border-top: 0; padding-top: 0; }
+.apropos-bloc h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); }
+.apropos-bloc > p:not(.note):not(.avertissement-discret):not(.principe-texte) { max-width: var(--mesure); font-size: 1.0625rem; }
+.apropos-pas { padding-left: 1.25rem; display: grid; gap: .375rem; max-width: var(--mesure); }
+.principe-portee-titre { font-size: 1.125rem; margin-top: .5rem; }
+.natures { display: grid; gap: 1rem; }
+.natures dt { font-weight: 600; }
+.natures dd { color: var(--texte-2); max-width: var(--mesure); }
+.agent-page { display: grid; gap: 3rem; max-width: 56rem; }
+.agent-bloc { display: grid; gap: 1rem; }
+.agent-attente { font-size: 1rem; padding: .75rem 1rem; max-width: var(--mesure); }
+.agent-consigne { display: grid; gap: .75rem; padding-top: 1.5rem; border-top: 1px solid var(--trait); }
+.agent-consigne h3 { font-size: 1.25rem; }
+.suivre { display: grid; gap: 2.5rem; max-width: 52rem; }
+.suivre h2 { font-size: 1.5rem; margin-bottom: .75rem; }
+.flux-liste { list-style: none; padding: 0; display: grid; }
+.flux { display: grid; gap: .125rem; padding-block: .75rem; border-top: 1px solid var(--trait); }
+.flux a { display: inline-flex; align-items: center; min-height: 2.75rem; margin-block: -.5rem; width: fit-content; font-weight: 600; }
+.flux-adresse { font-family: var(--police-code); font-size: .8125rem; color: var(--texte-2); overflow-wrap: anywhere; }
+
+/* --- état : trois états écrits en mots et marqués par une forme (plein, à moitié, vide en pointillés) - */
+.etat-decompte { margin-top: 1rem; font-family: var(--police-releve); font-weight: 700; font-size: 1.25rem; }
+.pieces { list-style: none; padding: 0; display: grid; max-width: 60rem; }
+.piece { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: .5rem 2rem; padding-block: 1.25rem; border-top: 1px solid var(--trait); }
+.piece-statut { display: inline-flex; align-items: center; gap: .625rem; font-weight: 600; align-self: start; }
+.piece-marque { position: relative; flex: none; width: .875rem; height: .875rem; border: 2px solid currentColor; }
+.piece-fait .piece-marque { background: currentColor; }
+.piece-en_cours { color: var(--signal); }
+.piece-en_cours .piece-marque::after { content: ""; position: absolute; inset: 0 50% 0 0; background: currentColor; }
+.piece-pas_encore .piece-statut { color: var(--texte-2); }
+.piece-pas_encore .piece-marque { border-style: dashed; }
+.piece-corps { display: grid; gap: .25rem; }
+.piece-titre { font-family: var(--police-texte); font-size: 1.125rem; font-weight: 600; line-height: 1.35; }
+.piece-corps > p { color: var(--texte); max-width: var(--mesure); }
+.piece-corps > .piece-source { color: var(--texte-2); font-size: .875rem; }
+
+/* --- survol d'une carte de projet : la carte visée passe au premier plan ------------------------------
+   Comme un instrument qu'on sélectionne sur un tableau : deux équerres jaunes se tracent depuis les angles
+   (repères de visée), le filet s'éclaircit, la plaque monte d'un cran, le nom du projet et la partie
+   franchie de la jauge prennent le signal, et l'aiguille, « sollicitée », oscille puis revient exactement
+   sur sa graduation. Les autres cartes s'effacent par le fond et le filet seulement : leur texte garde son
+   contraste. Entrée 200 ms, sortie 350 ms ; seulement couleurs, opacité et transform, aucun décalage.
+   Même réponse au focus clavier ; rien au survol tactile ; sans transition sous « moins de mouvement ». */
+.carte { position: relative; transition: background-color .35s ease-out, border-color .35s ease-out; }
+.carte::before, .carte::after { content: ""; position: absolute; width: 2.5rem; height: 2.5rem; border: 0 solid var(--signal);
+  pointer-events: none; opacity: 0; transform: scale(.3); transition: opacity .35s ease-out, transform .35s ease-out; }
+.carte::before { top: -1px; left: -1px; border-top-width: 2px; border-left-width: 2px; border-top-left-radius: var(--rayon); transform-origin: top left; }
+.carte::after { bottom: -1px; right: -1px; border-bottom-width: 2px; border-right-width: 2px; border-bottom-right-radius: var(--rayon); transform-origin: bottom right; }
+.carte-tete h3, .carte .repere-franchi, .carte .jauge-parcouru { transition: color .35s ease-out, stroke .35s ease-out; }
+.cartes > li { transition: opacity .35s ease-out; }
+
+.carte:focus-within { background: var(--plaque-2); border-color: var(--texte-3); transition-duration: .2s; }
+.carte:focus-within::before, .carte:focus-within::after { opacity: 1; transform: none; transition-duration: .2s; }
+.carte:focus-within .carte-tete h3 { color: var(--signal); transition-duration: .2s; }
+.carte:focus-within .repere-franchi, .carte:focus-within .jauge-parcouru { stroke: var(--signal); transition-duration: .2s; }
+.cartes:has(.carte:focus-within) .carte:not(:focus-within) { background: var(--fond); border-color: var(--trait); }
+
+@media (hover: hover) {
+  .carte:hover { background: var(--plaque-2); border-color: var(--texte-3); transition-duration: .2s; }
+  .carte:hover::before, .carte:hover::after { opacity: 1; transform: none; transition-duration: .2s; }
+  .carte:hover .carte-tete h3 { color: var(--signal); transition-duration: .2s; }
+  .carte:hover .repere-franchi, .carte:hover .jauge-parcouru { stroke: var(--signal); transition-duration: .2s; }
+  .cartes:has(.carte:hover) .carte:not(:hover) { background: var(--fond); border-color: var(--trait); }
+}
+@keyframes sollicitee {
+  0% { translate: 0 0; }
+  14% { translate: 9px 0; }
+  34% { translate: -6px 0; }
+  54% { translate: 3.5px 0; }
+  74% { translate: -1.5px 0; }
+  100% { translate: 0 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .carte:focus-within .aiguille-sollicitee { animation: sollicitee .7s cubic-bezier(.3, .7, .4, 1); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .carte:hover .aiguille-sollicitee { animation: sollicitee .7s cubic-bezier(.3, .7, .4, 1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .carte, .carte::before, .carte::after, .carte-tete h3, .carte .repere-franchi, .carte .jauge-parcouru,
+  .menu-chevron, .nav-lien, .menu-bouton { transition: none !important; }
+}
+
+@media (max-width: 640px) {
+  /* Projets · Personnes · Nouvelles · À propos sur une seule ligne, cibles de 44 px conservées. */
+  .nav > ul { flex-wrap: nowrap; gap: 0; }
+  .nav-lien, .menu-bouton { padding: 0 .4rem; font-size: .875rem; gap: .25rem; }
+  /* Pas de survol au doigt : le menu s'ouvre dans le flux, sur toute la largeur, sous la navigation. */
+  .nav > ul > li { position: static; }
+  .nav > ul { position: relative; }
+  .menu-liste, .nav > ul > li:last-child .menu-liste { left: 0; right: 0; width: auto; }
+  /* Bandeau : une ligne utile, le nombre de personnes et « Rejoindre » ; les arrivées sont sur la page
+     Contributeurs. */
+  .bandeau-ligne { flex-wrap: nowrap; justify-content: space-between; gap: 1rem; padding-block: .5rem; }
+  .bandeau-attente, .bandeau-arrivees { display: none; }
+  .bandeau-compte, .bandeau-rejoindre { white-space: nowrap; }
+  .piece { grid-template-columns: 1fr; }
+}

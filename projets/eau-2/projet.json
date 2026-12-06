@@ -1,0 +1,23 @@
+{
+  "slug": "eau-2",
+  "ordre": 2,
+  "type": "mesurable",
+  "titre": { "fr": "Eau 2", "en": "Water 2" },
+  "probleme": {
+    "fr": "Garder l'eau de la crue pour que les foyers et la rivière ne manquent de rien pendant la sécheresse.",
+    "en": "Hold on to flood water so that households and the river don't run short in the drought."
+  },
+  "resume": {
+    "fr": "Deux réservoirs et un bassin tampon partagé, entre une crue et une sécheresse. Toute la difficulté : savoir quand rendre l'eau mise de côté.",
+    "en": "Two reservoirs and a shared holding pond, with a flood followed by a drought. You have to work out when to release the water you've stored."
+  },
+  "defi": "eau-2",
+  "en_suspens": null,
+  "participants": [
+    {
+      "compte": "tom06700",
+      "role": { "fr": "porteur du projet", "en": "project lead" },
+      "arrivee": "2026-12-04"
+    }
+  ]
+}

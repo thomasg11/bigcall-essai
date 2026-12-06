@@ -1,0 +1,14 @@
+{
+  "defi": "energie",
+  "titre": "Énergie",
+  "version": "2",
+  "ouvert": true,
+  "signee_par": "essai",
+  "objectif": {"mesure": "foyers_non_servi", "zone": "*", "sens": "moins", "agregat": "pire_episode"},
+  "garde_fous": [
+    {"nom": "foyers", "mesure": "foyers_non_servi", "portee": "zone"},
+    {"nom": "activité", "mesure": "activite_coupee", "portee": "total"}
+  ],
+  "priorites": ["foyers", "activité"],
+  "refus": "Aucun gain ne justifie de laisser plus d'énergie manquer aux foyers d'un quartier."
+}

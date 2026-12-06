@@ -1,0 +1,25 @@
+# Formulaire « Rejoindre un projet ». La réponse est lue par controle/rejoindre.py : le libellé de la liste
+# déroulante doit rester celui de LIBELLE_PROJET, et ses options les dossiers de projets/ (vérifié par
+# tests/test_controle_rejoindre.py, qui lit ce fichier ligne à ligne : garder cette forme simple).
+name: Rejoindre un projet
+description: Demande à participer à un projet du laboratoire.
+title: Rejoindre un projet
+labels: [rejoindre]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Choisis le projet que tu veux rejoindre, puis envoie la demande : ton compte sera ajouté à ses
+        participants automatiquement.
+
+        **Ton compte GitHub apparaîtra publiquement sur le site, comme participant du projet choisi.**
+  - type: dropdown
+    id: projet
+    attributes:
+      label: Projet à rejoindre
+      description: Ton compte GitHub apparaîtra publiquement sur le site, comme participant de ce projet.
+      options:
+        - energie
+        - eau-2
+    validations:
+      required: true

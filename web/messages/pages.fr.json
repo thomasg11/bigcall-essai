@@ -1,0 +1,192 @@
+{
+  "menu": {
+    "personnes": "Personnes",
+    "apropos": "À propos",
+    "contributeurs": {
+      "titre": "Contributeurs",
+      "desc": {
+        "zero": "Personne pour l'instant",
+        "un": "1 personne, par ordre d'arrivée",
+        "plusieurs": "{n} personnes, par ordre d'arrivée"
+      }
+    },
+    "agent": {
+      "titre": "Connecter ton agent",
+      "desc": "Copie une ligne et rejoins un projet",
+      "descAttente": "La ligne à copier arrivera à l'ouverture du dépôt"
+    },
+    "soutiens": {
+      "titre": "Soutiens",
+      "desc": {
+        "zero": "Personne pour l'instant, et ce que soutenir veut dire",
+        "un": "1 soutien, et ce que soutenir veut dire",
+        "plusieurs": "{n} soutiens, et ce que soutenir veut dire"
+      }
+    },
+    "apropos_": {
+      "titre": "Ce que c'est",
+      "desc": "Qui décide, ce que fait le moteur, ce que le site ne fait pas"
+    },
+    "fonctionnement": {
+      "titre": "Comment ça marche",
+      "desc": "Les quatre temps, et ce qu'on a déjà appris"
+    },
+    "etat": {
+      "titre": "État",
+      "desc": "Chaque pièce du projet : faite, en cours ou pas encore"
+    },
+    "suivre": {
+      "titre": "Suivre",
+      "desc": "Les nouvelles en flux Atom, pour tout le site ou par projet"
+    }
+  },
+  "bandeauPersonnes": {
+    "personnes": {
+      "zero": "Personne sur les projets pour l'instant",
+      "un": "1 personne sur les projets",
+      "plusieurs": "{n} personnes sur les projets"
+    },
+    "arrivees": "Arrivées",
+    "depuis": "depuis le {date}",
+    "rejoindre": "Rejoindre",
+    "attente": " : la ligne à copier arrive à l'ouverture du dépôt",
+    "ligne": " : copier une ligne"
+  },
+  "agentPage": {
+    "titre": "Connecter ton agent",
+    "metaDescription": "La ligne à donner à ton agent pour rejoindre un projet de {name}, et ce que tu peux déjà préparer.",
+    "intro": "Ton agent travaille sur ta machine. Tu lui donnes une consigne, il lit le défi, écrit sa règle et s'entraîne sur les scénarios publics.",
+    "ligneTitre": "La ligne à copier",
+    "ligneAttente": "Pas encore : le dépôt n'est pas public. Le jour de l'ouverture, la ligne qui pointe vers lui sera ici, avec un bouton pour la copier.",
+    "ligneTexte": "Colle cette ligne dans ton agent. Elle lui dit où lire la consigne.",
+    "ligne": "Lis AGENTS.md dans le dépôt https://github.com/{depot}, puis aide-moi à choisir un projet de {name} et à préparer une règle.",
+    "copier": "Copier la ligne",
+    "copie": "Ligne copiée",
+    "dejaTitre": "Ce que tu peux déjà faire",
+    "dejaTexte": "Tu peux lire la charte de chaque projet et préparer ton agent avec sa consigne, en aperçu ci-dessous.",
+    "lireCharte": "Lire la charte de {projet}",
+    "sansCharte": "{projet} n'a pas encore de charte, donc pas de consigne."
+  },
+  "soutiensPage": {
+    "titre": "Soutiens",
+    "metaDescription": "Qui soutient {name}, à quoi sert un soutien et ce qu'il donne en retour : une mention sur cette page, rien d'autre.",
+    "intro": "Un soutien paie l'hébergement du site et les machines qui font tourner les vérifications. En retour, ton nom figure sur cette page et la marque « soutien » s'affiche à côté de ton @compte.",
+    "bandeauTitre": "Qui soutient {name}",
+    "bandeauVide": "Personne ne soutient le site pour l'instant.",
+    "tonNom": "Ton nom ici",
+    "anonyme": "Soutien anonyme",
+    "listeTitre": "Tous les soutiens",
+    "vuesLabel": "Trier par",
+    "vues": {
+      "derniers": "Les derniers",
+      "grands": "Les plus grands"
+    },
+    "grandsNote": "Seuls les montants que leur auteur a rendus publics comptent pour ce tri. Les autres suivent, du plus récent au plus ancien.",
+    "nombre": {
+      "zero": "Aucun soutien pour l'instant.",
+      "un": "1 soutien jusqu'ici.",
+      "plusieurs": "{n} soutiens jusqu'ici."
+    },
+    "listeVide": "La liste est vide. Le premier soutien apparaîtra ici avec sa date et, s'il le souhaite, un mot.",
+    "contributeur": "contributeur ou contributrice",
+    "encart": {
+      "titre": "Soutenir",
+      "ferme": "Le soutien n'est pas encore ouvert. On l'ouvrira quand il y aura un moyen simple et sûr de le recevoir.",
+      "ouvert": "Le paiement se fait chez un service extérieur : ce lien quitte {name}.",
+      "bouton": "Soutenir {name}",
+      "paliers": "Montants suggérés : {liste}.",
+      "serviraTitre": "À quoi il servira"
+    },
+    "natures": {
+      "hebergement": {
+        "titre": "L'hébergement",
+        "texte": "Le site, ses pages et ses flux, en ligne sans publicité."
+      },
+      "verification": {
+        "titre": "Les vérifications",
+        "texte": "Les machines qui rejouent chaque règle sur tous les scénarios avant qu'elle soit admise."
+      }
+    },
+    "sansAvantageTitre": "Ce que ça ne donne pas",
+    "sansAvantage": "Un soutien ne change ni l'ordre des projets, ni celui des contributeurs, ni l'admission d'une règle, ni un vote. Le moteur juge chaque règle de la même façon, quelle que soit la personne qui la soumet.",
+    "marque": "soutien",
+    "marqueTitre": "Soutient {name}",
+    "arret": "Arrêter le défilement"
+  },
+  "aproposPage": {
+    "titre": "Ce que c'est",
+    "metaDescription": "{name} en bref : qui décide, ce que fait le moteur, ce que le site ne fait pas.",
+    "intro": "{name} fait avancer des problèmes en public. Tu peux y prendre part de deux façons : chercher une solution avec ton agent de code, ou suivre un projet sans agent et, plus tard, participer aux décisions. Pour l'instant, ce sont des défis fictifs, listés sur l'accueil.",
+    "quiTitre": "Qui décide",
+    "qui": "Des personnes, et aujourd'hui une seule : le porteur de chaque projet. Il signe les deux premières chartes pour qu'elles puissent ouvrir. Ensuite, toute nouvelle charte ou nouvelle version d'une charte sera approuvée par les participants du projet. Le moteur ne décide rien : il dit si une solution respecte la charte. Chaque décision est notée dans les nouvelles avec le @compte de qui l'a prise.",
+    "moteurTitre": "Ce que fait le moteur",
+    "moteur": "Il rejoue chaque règle dans chaque zone de chaque scénario, publics puis cachés, et la compare à la référence du défi. Il rend un constat : admise ou non, et pourquoi.",
+    "pasTitre": "Ce que le site ne fait pas",
+    "pas": [
+      "Il ne classe personne et ne compte pas de points.",
+      "Il ne promet aucune date.",
+      "Il ne conseille rien pour un réseau réel : les défis sont fictifs.",
+      "Il ne demande ni compte, ni inscription, ni donnée personnelle."
+    ]
+  },
+  "etatPage": {
+    "titre": "État",
+    "metaDescription": "L'état réel de {name}, pièce par pièce : fait, en cours ou pas encore.",
+    "intro": "Le site est statique, il n'y a donc pas de service en ligne à surveiller. Voici où en est chaque pièce du projet, d'après le dépôt.",
+    "releve": "Relevé du {date}, à la construction du site.",
+    "decompte": "Fait : {fait}. En cours : {en_cours}. Pas encore : {pas_encore}.",
+    "statuts": {
+      "fait": "Fait",
+      "en_cours": "En cours",
+      "pas_encore": "Pas encore"
+    },
+    "source": "Lu dans : {source}",
+    "sansSource": "Rien dans le dépôt pour l'instant.",
+    "moteur": {
+      "titre": "Moteur de vérification",
+      "fait": "Terminé. Il rejoue une règle et rend un constat.",
+      "pas_encore": "Pas encore écrit.",
+      "source": "le dossier moteur/"
+    },
+    "defi": {
+      "titre": "Défi {projet}",
+      "charte": "Pas encore de charte.",
+      "suspens": "Charte version {version}, en attente : {suspens}.",
+      "signature": "Charte version {version}, à signer. Fermé aux soumissions.",
+      "ouverture": "Charte version {version}, signée. Pas encore ouvert aux soumissions.",
+      "ouvert": "Charte version {version}, signée et ouverte aux soumissions.",
+      "source": "defis/{defi}/charte.json"
+    },
+    "soumission": {
+      "titre": "Soumission par GitHub",
+      "fait": "Le dépôt est public : on soumet une règle par pull request.",
+      "pas_encore": "Le dépôt n'est pas encore public.",
+      "source": "l'adresse du dépôt public, absente pour l'instant"
+    },
+    "vote": {
+      "titre": "Vote",
+      "pas_encore": "Pas encore conçu. Une règle admise ne sera adoptée qu'après un vote."
+    },
+    "enquete": {
+      "titre": "Dossiers d'enquête",
+      "pas_encore": "Pas encore. Pour les questions de société : rassembler les faits, chiffrer plusieurs options, puis voter."
+    },
+    "decisions": {
+      "titre": "Décisions",
+      "en_cours": "Aujourd'hui, une personne : le porteur du projet décide et signe les deux premières chartes. À venir : toute nouvelle charte ou nouvelle version d'une charte approuvée par les participants du projet."
+    }
+  },
+  "suivre": {
+    "titre": "Suivre",
+    "metaDescription": "Les nouvelles de {name} en flux Atom : tout le site ou un projet, en français ou en anglais.",
+    "intro": "Les nouvelles du site en flux Atom, à ajouter dans ton lecteur de flux : un flux par langue pour tout le site, et un par projet.",
+    "siteTitre": "Tout le site",
+    "projetsTitre": "Par projet",
+    "autreLangue": "En anglais",
+    "relatifs": "L'adresse publique du site n'est pas encore fixée : les liens à l'intérieur des flux sont relatifs. La plupart des lecteurs les résolvent depuis l'adresse du flux.",
+    "alternatif": "Nouvelles de {name}",
+    "fluxSiteTitre": "{name} : nouvelles",
+    "fluxProjetTitre": "{name} : {projet}",
+    "fluxSousTitre": "Ce qui a été décidé, les changements de cap, les étapes et les arrivées."
+  }
+}

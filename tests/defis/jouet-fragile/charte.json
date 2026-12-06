@@ -1,0 +1,12 @@
+{
+  "defi": "jouet-fragile",
+  "version": "1",
+  "ouvert": true,
+  "signee_par": "essai",
+  "objectif": {"mesure": "perte", "zone": "Z", "sens": "moins", "agregat": "pire_episode"},
+  "garde_fous": [
+    {"nom": "casse", "mesure": "casse", "portee": "zone"}
+  ],
+  "priorites": ["casse", "perte"],
+  "refus": "Aucun gain ne justifie d'augmenter la casse de la zone."
+}

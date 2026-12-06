@@ -1,0 +1,37 @@
+{
+  "slug": "energie",
+  "ordre": 1,
+  "type": "mesurable",
+  "titre": {
+    "fr": "Énergie",
+    "en": "Energy"
+  },
+  "probleme": {
+    "fr": "Enjeu.",
+    "en": "Stake."
+  },
+  "resume": {
+    "fr": "Résumé.",
+    "en": "Summary."
+  },
+  "defi": "energie",
+  "en_suspens": null,
+  "participants": [
+    {
+      "compte": "tom06700",
+      "role": {
+        "fr": "porteur du projet",
+        "en": "project lead"
+      },
+      "arrivee": "2026-12-04"
+    },
+    {
+      "compte": "Ada-Lovelace",
+      "role": {
+        "fr": "participant",
+        "en": "participant"
+      },
+      "arrivee": "2026-12-05"
+    }
+  ]
+}

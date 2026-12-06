@@ -1,0 +1,92 @@
+# Contrôle « forme » : première des trois tâches (docs-brain/specs/etape-github.md, 5.3).
+#
+# Déclenché par la pull request, y compris venue d'une copie du dépôt. Il tourne avec le code de la pull
+# request (le contributeur peut réécrire ce fichier dans sa pull request) : il ne détient donc AUCUN secret
+# et un jeton en lecture seule. Rien de ce qu'il produit ne sert de preuve au jugement, qui refait tout.
+#
+# Vérifie : un seul fichier ajouté, au bon endroit, dans le dossier du compte qui soumet ; fichier ordinaire
+# (pas un lien symbolique) et de taille bornée ; contrôle de forme et étage public du moteur. Le bilan public
+# est joint au contrôle. Une pull request qui ne touche pas `soumissions/` n'est pas une soumission : le
+# contrôle passe sans rien juger.
+#
+# Valeurs de l'événement : uniquement par `env:`, jamais écrites dans une ligne `run:`.
+# Jamais de `cache:` (ni `actions/cache`) dans ce contrôle : un cache rempli par une pull request pourrait
+# être relu par une tâche qui a des droits.
+# ÉCRIT, NON ÉPROUVÉ : voir docs/mise-en-place-github.md.
+
+name: forme
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: forme-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  forme:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      pull-requests: read
+    env:
+      DEPOT: ${{ github.repository }}
+      NUMERO_PR: ${{ github.event.pull_request.number }}
+      AUTEUR_PR: ${{ github.event.pull_request.user.login }}
+      SERVEUR: ${{ github.server_url }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Code de la pull request
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5.1.0
+        with:
+          persist-credentials: false
+
+      - name: Version de Python (celle de l'image du bac)
+        run: python3 -m controle verifier-python
+
+      - name: Fichiers de la pull request
+        run: |
+          mkdir -p "$RUNNER_TEMP/forme"
+          gh api --paginate --slurp "repos/$DEPOT/pulls/$NUMERO_PR/files?per_page=100" > "$RUNNER_TEMP/forme/fichiers.json"
+
+      - name: Forme de la soumission
+        run: >-
+          python3 -m controle forme
+          --fichiers "$RUNNER_TEMP/forme/fichiers.json"
+          --auteur "$AUTEUR_PR"
+          --racine "$GITHUB_WORKSPACE"
+          --sorties "$GITHUB_ENV"
+          --resume "$GITHUB_STEP_SUMMARY"
+
+      - name: Registre (branche de données, lecture seule)
+        if: env.SOUMISSION == 'oui'
+        run: |
+          git clone --quiet --depth 1 --branch registre --single-branch "$SERVEUR/$DEPOT.git" "$RUNNER_TEMP/forme/donnees"
+          if [ -d "$RUNNER_TEMP/forme/donnees/resultats" ]; then
+            cp -R "$RUNNER_TEMP/forme/donnees/resultats" "$GITHUB_WORKSPACE/resultats"
+          fi
+
+      - name: Image du bac (empreinte lue dans moteur/bac_conteneur.py)
+        if: env.SOUMISSION == 'oui'
+        run: docker pull --quiet "$(python3 -m controle image)"
+
+      - name: Étage public
+        if: env.SOUMISSION == 'oui'
+        run: |
+          mkdir -p "$RUNNER_TEMP/forme/bilan"
+          python3 -m moteur verifier "$DEFI" "$GITHUB_WORKSPACE/$CHEMIN" --auteur "$AUTEUR" --etage public --racine "$GITHUB_WORKSPACE" --sortie "$RUNNER_TEMP/forme/bilan/bilan-public.json"
+
+      - name: Bilan public en pièce jointe
+        if: always() && env.SOUMISSION == 'oui'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        with:
+          name: bilan-public
+          path: ${{ runner.temp }}/forme/bilan/
+          retention-days: 30
+          if-no-files-found: ignore

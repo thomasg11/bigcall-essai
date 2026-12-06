@@ -1,0 +1,14 @@
+{
+  "defi": "eau-2",
+  "titre": "Eau 2",
+  "version": "1",
+  "ouvert": false,
+  "signee_par": null,
+  "objectif": {"mesure": "jours_critiques", "zone": "*", "sens": "moins", "agregat": "pire_episode"},
+  "garde_fous": [
+    {"nom": "foyers", "mesure": "foyers_manque", "portee": "zone"},
+    {"nom": "agricole", "mesure": "agricole_manque", "portee": "total"}
+  ],
+  "priorites": ["foyers", "rivière", "agriculture"],
+  "refus": "Aucun gain ne justifie d'augmenter le manque d'eau potable d'une zone."
+}

@@ -1,0 +1,100 @@
+/* Charte et verdicts (page d'un projet, et ancienne page des résultats). Jetons de global.css.
+   Les chiffres d'abord : tableaux réglés, chiffres tabulaires. « Pire » prend la couleur de signal ;
+   « mieux » reste clair et en gras : le mot est toujours écrit, la couleur ne porte jamais seule le sens. */
+
+.sommaire ul { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin-top: 1.75rem; }
+.sommaire a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .5rem 1rem; border: 1px solid var(--trait-fort);
+  border-radius: 4px; text-decoration: none; font-weight: 600; }
+.sommaire a:hover { border-color: var(--texte-2); }
+.attente { display: grid; gap: 1.25rem; justify-items: start; }
+
+/* --- un défi ------------------------------------------------------------------------------------- */
+.resultats-defi + .resultats-defi { border-top: 1px solid var(--trait); }
+.resultats-defi h2 { scroll-margin-top: 1rem; }
+.etiquettes { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: 1rem 0 1.5rem; }
+.tag { display: inline-flex; align-items: center; width: fit-content; font-size: .875rem; line-height: 1.3; font-weight: 600;
+  padding: .25rem .625rem; border-radius: 4px; border: 1px solid var(--trait-fort); color: var(--texte-2); }
+.tag-open { color: var(--texte); border-color: var(--texte-2); }
+.tag-wait { color: var(--signal); border-color: var(--signal); }
+.epuise { max-width: var(--mesure); margin-bottom: 1.5rem; padding: 1rem 1.25rem; border: 1px solid var(--signal); border-radius: var(--rayon);
+  background: var(--signal-fond); font-weight: 600; }
+.resultats-colonnes { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 2rem 3rem; align-items: start; }
+.resultats-colonnes h3 { font-size: 1.125rem; margin-bottom: .5rem; }
+
+.charte-bloc { border: 1px solid var(--trait-fort); border-radius: var(--rayon); background: var(--plaque); padding: clamp(1.25rem, 2.4vw, 1.75rem); }
+.charte-bloc dl { display: grid; gap: 1rem; margin-top: 1rem; }
+.charte-bloc dt { font-weight: 600; color: var(--texte-2); }
+.charte-bloc dd { margin-top: .25rem; }
+.charte-bloc ol, .charte-bloc ul { padding-left: 1.25rem; display: grid; gap: .25rem; }
+.refus { font-size: 1.125rem; line-height: 1.5; }
+
+/* À côté : trois rubriques séparées par des filets, pas trois cartes. */
+.cote { display: grid; }
+.cote > section { padding-block: 1.25rem; border-top: 1px solid var(--trait); }
+.cote > section:first-child { padding-top: 0; border-top: 0; }
+.credits { list-style: none; padding: 0; display: grid; gap: .25rem; }
+.auteur { font-weight: 600; overflow-wrap: anywhere; }
+.empreinte { font-family: var(--police-code); font-size: .875em; overflow-wrap: anywhere; }
+.compteurs-registre > div { display: flex; justify-content: space-between; gap: .75rem; padding-block: .5rem; border-bottom: 1px solid var(--trait); }
+.compteurs-registre > div:last-child { border-bottom: 0; }
+.compteurs-registre dd { font-family: var(--police-releve); font-weight: 700; }
+.sans-verdict { display: grid; gap: .5rem; max-width: calc(var(--mesure) + 2.5rem); padding: 1.25rem 1.5rem; color: var(--texte-2);
+  border: 1px dashed var(--trait-fort); border-radius: var(--rayon); }
+
+/* --- verdicts ------------------------------------------------------------------------------------ */
+.verdicts-tete { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; margin: 3rem 0 1rem; }
+.verdicts-tete h3 { font-size: 1.25rem; }
+.verdicts { display: grid; gap: 1.25rem; }
+.verdict { display: grid; gap: 1.25rem; min-width: 0; padding: clamp(1rem, 2.4vw, 1.75rem); background: var(--plaque);
+  border: 1px solid var(--trait-fort); border-radius: var(--rayon); }
+.verdict-conforme { border-color: var(--texte-2); }
+.verdict-tete { display: grid; gap: .5rem; }
+.verdict h4 { font-family: var(--police-releve); font-weight: 700; font-size: clamp(1.375rem, 2.6vw, 1.75rem); line-height: 1.2; }
+.verdict-meta { color: var(--texte-2); }
+.non-reproductible { display: grid; gap: .5rem; padding: 1rem 1.25rem; border: 1px solid var(--signal); border-radius: var(--rayon); background: var(--signal-fond); }
+.etage { display: grid; gap: .75rem; min-width: 0; padding-top: 1rem; border-top: 1px solid var(--trait); }
+.etage h5 { font-size: 1rem; line-height: 1.4; display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .75rem; }
+.resultat { font-size: .875rem; font-weight: 600; padding: .125rem .5rem; border-radius: 4px; border: 1px solid var(--trait-fort); }
+.resultat-oui { color: var(--texte); border-color: var(--texte-2); }
+.resultat-non { color: var(--signal); border-color: var(--signal); }
+.resultat-neutre { color: var(--texte-2); }
+.rejet { max-width: var(--mesure); }
+.raison { font-family: var(--police-code); font-size: .9em; overflow-wrap: anywhere; }
+.cedes { padding-left: 1.25rem; display: grid; gap: .25rem; }
+.objectif-lu { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .5rem; }
+.pastille { padding: .125rem .5rem; border-radius: 4px; background: var(--plaque-2); }
+.pastille.case-mieux { font-weight: 600; }
+.pastille.case-pire { background: var(--signal-fond); color: var(--signal); }
+.pastille .ecart { font-weight: 600; color: inherit; }
+
+/* --- le tableau : il défile dans son propre cadre, la colonne des mesures reste fixe ------------- */
+.bilan { display: grid; gap: .5rem; min-width: 0; margin: 0; }
+.bilan figcaption { color: var(--texte-2); font-size: .875rem; max-width: var(--mesure); }
+.bilan figcaption strong { color: var(--texte); }
+.indice-defile { display: none; font-size: .875rem; color: var(--texte-2); }
+.defile { overflow-x: auto; max-width: 100%; border-block: 1px solid var(--trait-fort); background: var(--plaque); scrollbar-color: var(--trait-fort) transparent; }
+.bilan table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: .9375rem; }
+.bilan th, .bilan td { padding: .5rem .75rem; border-bottom: 1px solid var(--trait); text-align: left; vertical-align: top; white-space: nowrap; }
+.bilan tbody tr:last-child > * { border-bottom: 0; }
+.bilan thead th { background: var(--plaque-2); font-weight: 600; }
+.bilan th:first-child { position: sticky; left: 0; z-index: 1; background: var(--plaque); border-right: 1px solid var(--trait); }
+.bilan thead th:first-child { background: var(--plaque-2); }
+.ligne-mesure { display: block; font-weight: 600; }
+.ligne-mesure::first-letter { text-transform: uppercase; }
+.ligne-zone { display: block; font-weight: 400; color: var(--texte-2); font-size: .875rem; }
+.ligne-juge { display: block; font-weight: 400; color: var(--texte-2); font-size: .8125rem; }
+.bilan .ligne-total, .bilan .ligne-total ~ td { border-top: 2px solid var(--trait-fort); }
+.bilan td .valeurs, .bilan td .ecart { display: block; }
+.bilan td .ecart { font-size: .875rem; color: var(--texte-2); }
+.bilan td.case-mieux .ecart { color: var(--texte); font-weight: 600; }
+.bilan td.case-pire { background: var(--signal-fond); }
+.bilan td.case-pire .ecart { color: var(--signal); font-weight: 600; }
+
+@media (max-width: 960px) {
+  .resultats-colonnes { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .indice-defile { display: block; }
+  /* La colonne fixe des mesures ne doit pas manger l'écran : elle passe à la ligne. */
+  .bilan th:first-child { white-space: normal; min-width: 8rem; max-width: 9.5rem; }
+}

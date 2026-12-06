@@ -1,0 +1,442 @@
+{
+  "meta": {
+    "title": "{name}: the projects, who runs them, what gets decided",
+    "description": "The {name} project dashboard: how many people are on each project, how it's moving, who does what and what was decided."
+  },
+  "langue": {
+    "code": "EN",
+    "nom": "English",
+    "lireDans": "Read this page in English",
+    "choisir": "Read in English",
+    "bascule": "Language"
+  },
+  "avertissement": "Fictional challenges. No result is advice for a real network.",
+  "evitement": "Skip to content",
+  "nav": {
+    "label": "Main menu",
+    "accueil": "{name}, home",
+    "projets": "Projects",
+    "personnes": "People",
+    "nouvelles": "News",
+    "principe": "The principle",
+    "apropos": "About"
+  },
+  "defis": {
+    "titres": {
+      "energie": "Energy",
+      "eau-2": "Water 2"
+    },
+    "objectif": "{sens} {mesure} in {agregat}",
+    "gardeFou": "{mesure}: no increase {portee}, in any scenario",
+    "sens": {
+      "moins": "fewer",
+      "plus": "more"
+    },
+    "agregats": {
+      "pire_episode": "the worst episode"
+    },
+    "mesures": {
+      "jours_critiques": "critical days",
+      "foyers_non_servi": "energy households go without",
+      "activite_coupee": "activity cut off",
+      "foyers_manque": "drinking water households go without",
+      "agricole_manque": "water farms go without"
+    },
+    "portees": {
+      "zone": "in any single zone",
+      "total": "across all zones combined"
+    }
+  },
+  "consigne": {
+    "titre": "Instructions for your agent: {titre}",
+    "apercu": "Preview, available once the repository is public",
+    "explication": "The repository isn't public yet. This is what you'll tell your agent once it is; the files it mentions will be there.",
+    "copier": "Copy the instructions",
+    "copie": "Copied",
+    "repli": "The clipboard was blocked. The text is selected, so copy it with Cmd+C or Ctrl+C.",
+    "fermer": "Close",
+    "fermerAide": "Esc closes this panel too.",
+    "modele": [
+      "The \"{titre}\" challenge from {name}. It's made up: nothing in it describes a real network.",
+      "",
+      "Goal: {objectif}.",
+      "Your rule is only accepted if it improves that worst episode without breaking any safeguard, in any zone of any scenario:",
+      "{gardes}",
+      "",
+      "Write a single Python file with a function def decider(etat). It gets the state of the day and returns the day's action, in the format described in defis/{defi}/README.md.",
+      "Practise on the public scenarios (publics() in defis/{defi}/scenarios.py) with the challenge's simulator, and compare your results with the baseline rule (defis/{defi}/temoin.py).",
+      "The check also replays hidden scenarios, so don't tune your rule to the public ones.",
+      "When you're done, tell me what your rule does and where it beats the baseline."
+    ]
+  },
+  "principe": {
+    "titre": "The principle",
+    "fonctionnementTitre": "How it works",
+    "enonce": "A rule is accepted if it improves the worst episode and no safeguard gives way, in any zone of any scenario. In short, nobody loses out. The engine reports what it found; the decision belongs to people.",
+    "intro": "Here's how it's meant to work. You can take part in two ways: look for a solution with your coding agent, or follow a project without one and, later, approve its charters with the other participants. Anything not built yet is marked.",
+    "pasEncore": "Not built yet",
+    "etapes": [
+      {
+        "titre": "Your agent works on your machine",
+        "texte": "It reads the challenge, writes its rule and practises on the public scenarios, locally.",
+        "pret": true
+      },
+      {
+        "titre": "You submit on GitHub",
+        "texte": "As a pull request. The author shown is your GitHub @handle.",
+        "pret": false
+      },
+      {
+        "titre": "The engine checks it and publishes the findings",
+        "texte": "It replays your rule in every zone of every scenario. Once GitHub is connected, it will run on a throwaway machine, and an accepted rule will be merged automatically, which doesn't mean it has been adopted.",
+        "pret": true
+      },
+      {
+        "titre": "People decide",
+        "texte": "An accepted rule meets the charter; it still has to be adopted. Today, the project lead decides alone. Later, any new charter or new version of a charter will be approved by the project's participants.",
+        "pret": false
+      }
+    ],
+    "porteeTitre": "What \"nobody loses\" means",
+    "portee": [
+      "On a measurable problem, a solution is accepted only if nobody loses out. That's what the engine checks, scenario by scenario.",
+      "On a question of society, every option has winners and losers. There, we'll show who gains and who loses, and people will make the call.",
+      "Today, only measurable projects exist."
+    ]
+  },
+  "appris": {
+    "titre": "What we've learned so far",
+    "bilan": "Five experiments on water. None of them won.",
+    "lecon": "A total can hide things getting worse.",
+    "explication": "In the fifth experiment, zone A's total drinking-water shortfall stays at 138. The total hides that the worst episode got harder, from 81 to 83. That's why every challenge sets its goal on the worst episode.",
+    "figureTitre": "Zone A, fifth experiment: drinking-water shortfall",
+    "total": "In total",
+    "pire": "In the worst episode",
+    "avant": "before",
+    "apres": "after",
+    "egal": "unchanged",
+    "hausse": "+2, harder",
+    "source": "A made-up water challenge, now archived.",
+    "echelle": "Same scale on both lines: one mark is one unit.",
+    "grapheResume": "In total, 138 before and 138 after: unchanged. In the worst episode, 81 before and 83 after: two more."
+  },
+  "results": {
+    "metaTitle": "Results · {name}",
+    "metaDescription": "What the checking engine found, challenge by challenge: the charter, the rule to beat and every verdict.",
+    "titre": "Results",
+    "intro": "Every submitted rule is replayed against the challenge's current reference. This page shows what that found, zone by zone: where the rule does better, where it does worse, and by how much. Nobody is ranked. A rule that complies with the charter then goes to a vote, and people decide.",
+    "sommaire": "Jump to a challenge",
+    "absentTitre": "No results yet",
+    "absentTexte": "Results will appear once the first challenge opens.",
+    "aucunDefi": "No challenge to show.",
+    "etat": {
+      "ouvert": "Open for submissions",
+      "ferme": "Closed to submissions",
+      "nonSignee": "Charter not signed",
+      "epuise": "Challenge exhausted"
+    },
+    "epuiseTexte": "The reference has reached the floor of the goal, so no rule can do better any more. What happens next is for people to decide, through a new version of the charter.",
+    "charte": {
+      "titre": "The charter",
+      "version": "Version {version}.",
+      "signee": "Signed by {qui}.",
+      "nonSignee": "Not signed yet.",
+      "objectif": "Goal",
+      "priorites": "Order of priority",
+      "gardeFous": "Safeguards",
+      "refus": "What we refuse",
+      "objectifPire": "Reduce the worst episode (the highest value across all scenarios) of {mesure}, {zone}.",
+      "objectifAutre": "{sens}: {agregat} of {mesure}, {zone}.",
+      "nonPrecise": "Not specified.",
+      "gardeFou": "measure: {mesure}, {portee}.",
+      "porteeZone": "zone by zone. No zone may get worse, in any scenario",
+      "porteeTotal": "on the total across zones. That total may not go up in any scenario"
+    },
+    "reference": {
+      "titre": "The rule to beat",
+      "temoin": "The baseline, the challenge's starting rule, until a rule is found to comply with the charter.",
+      "regle": "The latest rule found to comply with the charter, fingerprint {empreinte}."
+    },
+    "credits": {
+      "titre": "Credits",
+      "aucun": "No credits yet.",
+      "un": "{auteur}, 1 compliant rule",
+      "plusieurs": "{auteur}, {n} compliant rules"
+    },
+    "compteurs": {
+      "titre": "Attempts in the register",
+      "promue": "comply with the charter",
+      "rejetée": "don't comply",
+      "forme": "refused on format",
+      "doublon": "already judged (duplicates)",
+      "quota": "over the daily quota",
+      "écartée": "set aside: the pull request changed before it was recorded"
+    },
+    "verdicts": {
+      "titre": "Verdicts ({n})",
+      "ordre": "Most recent first.",
+      "aucun": "No verdicts yet.",
+      "pourquoiEpuise": "The challenge is exhausted. No rule will be judged until there's a new version of the charter.",
+      "pourquoiOuvert": "The challenge is open for submissions. The first rule judged will show up here.",
+      "pourquoiFerme": "The challenge is closed to submissions. No rule can be judged until it opens.",
+      "pourquoiNonSignee": "The challenge is closed and its charter isn't signed yet. A rule can only be judged once the charter is signed and the challenge is open."
+    },
+    "statut": {
+      "promue": "Complies with the charter, goes to a vote",
+      "rejetée": "Doesn't comply with the charter"
+    },
+    "meta": {
+      "auteur": "By {auteur}, {date}.",
+      "faceTemoin": "Rule {empreinte}, against the baseline.",
+      "faceRegle": "Rule {empreinte}, against rule {reference}."
+    },
+    "nonReproductible": {
+      "titre": "Rejected: two replays of the same rule gave different results.",
+      "note": "Before any promotion, the rule is replayed a second time on every suite, and both replays must produce exactly the same figures. The difference can come from any stage; the stages below still show what they reported."
+    },
+    "etages": {
+      "public": "Public stage",
+      "cache": "Hidden stage",
+      "reserve": "Reserve stage",
+      "admise": "accepted",
+      "nonAdmise": "not accepted: {motif}",
+      "confirmee": "confirmed",
+      "nonConfirmee": "not confirmed",
+      "nonJoue": "not run",
+      "arret": "The check stopped before this stage.",
+      "publicNote": "Public scenarios: every figure is shown.",
+      "secret": "This stage's scenarios stay secret, so that no rule can be tailored to them. The verdict only publishes whether the rule was accepted, why, and which safeguards gave way, with no figures.",
+      "muette": "The reserve only confirms. It says whether the rule holds up there and nothing else: no reason, no zone, no figures. If it said more, every attempt would leak something about its scenarios, and people could learn it like a second hidden suite.",
+      "rejet": "Failed while running",
+      "rejetScenario": "scenario {scenario}",
+      "rejetJour": "day {jour}",
+      "raison": "Reason: {raison}"
+    },
+    "motifs": {
+      "objectif non réduit": "goal not reduced: the rule does no better than the reference",
+      "garde-fou": "a safeguard gave way",
+      "rejet à l'exécution": "failed while running",
+      "délai": "time limit exceeded",
+      "erreur de la règle": "the rule raised an error",
+      "erreur du simulateur": "simulator error"
+    },
+    "cedes": {
+      "public": "Safeguard \"{garde}\" gave way: {lieu}, scenario {scenario}, {avant} → {apres} ({ecart}, worse)",
+      "cache": "Safeguard \"{garde}\" gave way: {lieu}"
+    },
+    "lieux": {
+      "toutes": "all zones",
+      "total": "total across zones"
+    },
+    "objectifLu": "Goal, worst episode of {mesure} ({zone}):",
+    "objectifValeurs": "reference {reference} → candidate {candidat}",
+    "bilan": {
+      "titre": "Public figures by zone.",
+      "legende": "Each cell gives the reference, then the candidate, then the difference. The goal is judged on the worst episode, shown above, not cell by cell. \"Better\" or \"worse\" only appears where a safeguard judges: in each zone for a zone safeguard, on the \"total across zones\" row for a total safeguard. Other differences are shown without a verdict.",
+      "sansCandidat": "The rule didn't finish its scenarios, so only the reference has figures.",
+      "indice": "The table scrolls to the right.",
+      "region": "Public figures by zone, scrolls horizontally",
+      "entete": "Measure and zone",
+      "juge": "safeguard {noms}",
+      "cite": "\"{nom}\"",
+      "manque": "—"
+    },
+    "sens": {
+      "mieux": "better",
+      "pire": "worse",
+      "égal": "same"
+    },
+    "fuseau": "UTC",
+    "nomsCharte": {
+      "foyers": "households",
+      "activité": "activity",
+      "agricole": "farming",
+      "rivière": "river",
+      "agriculture": "farming"
+    },
+    "voirProjets": "See the projects"
+  },
+  "racine": {
+    "choisir": "Choose your language."
+  },
+  "introuvable": {
+    "titre": "Page not found",
+    "texte": "There's no page at this address.",
+    "retour": "Back to the home page"
+  },
+  "bandeau": {
+    "label": "Latest"
+  },
+  "accueil": {
+    "accroche": [
+      "Nobody loses.",
+      "People decide."
+    ],
+    "intro": "Problems worked on in public. With a coding agent, you look for a solution the engine checks; without one, you follow a project, and later you'll help make the decisions.",
+    "compteursTitre": "The dashboard in numbers",
+    "compteurs": {
+      "projets": {
+        "un": "project",
+        "plusieurs": "projects"
+      },
+      "participants": {
+        "un": "participant",
+        "plusieurs": "participants"
+      },
+      "decisions": {
+        "un": "decision made",
+        "plusieurs": "decisions made"
+      }
+    },
+    "projetsTitre": "Projects",
+    "projetsIntro": "Pick the one you want to follow or join. Each card shows where it stands, who's on it and the last thing decided. A project's charter sets what we're trying to improve and what must never get worse.",
+    "nouvellesTitre": "What happened",
+    "toutesNouvelles": "All news",
+    "personnesTitre": "Who's here",
+    "toutesPersonnes": "All people"
+  },
+  "etapes": {
+    "titre": "Project stages",
+    "position": "Stage {n} of {total}: {etape}",
+    "terminees": "Every stage is done.",
+    "franchie": "done",
+    "enCours": "current",
+    "aVenir": "to come",
+    "noms": {
+      "probleme": "Problem stated",
+      "simulateur": "Simulator",
+      "charte_redigee": "Charter written",
+      "charte_signee": "Charter signed",
+      "ouvert": "Open",
+      "premiere_regle": "First accepted solution",
+      "vote": "Vote"
+    },
+    "courantes": {
+      "probleme": "Problem to state",
+      "simulateur": "Simulator to build",
+      "charte_redigee": "Charter to write",
+      "charte_signee": "Charter to sign",
+      "ouvert": "Opening to submissions",
+      "premiere_regle": "Waiting for a first accepted solution",
+      "vote": "Vote to organise"
+    }
+  },
+  "activite": {
+    "titre": "Activity over 30 days",
+    "resume": {
+      "zero": "No commits in 30 days.",
+      "un": "1 commit in 30 days.",
+      "plusieurs": "{n} commits in 30 days."
+    },
+    "pic": "Busiest day: {date} ({n}).",
+    "indisponible": "Activity unavailable: the git history couldn't be read when the site was built.",
+    "source": "Commits that touch the project's folders."
+  },
+  "carte": {
+    "personnes": {
+      "zero": "Nobody yet",
+      "un": "1 person",
+      "plusieurs": "{n} people"
+    },
+    "derniereDecision": "Latest decision",
+    "derniereNouvelle": "Latest news",
+    "rien": "Nothing recorded yet.",
+    "ouvrir": "Open {projet}",
+    "rejoindre": "Join"
+  },
+  "types": {
+    "decision": "Decision",
+    "cap": "Change of course",
+    "etape": "Stage",
+    "arrivee": "Arrival"
+  },
+  "nouvelle": {
+    "par": "by",
+    "site": "Whole site",
+    "arrivee": "{qui} joins {projet} as {role}."
+  },
+  "nouvelles": {
+    "titre": "News",
+    "metaDescription": "What was decided, changes of course, stages reached and arrivals, project by project.",
+    "intro": "What was decided, what changed course, stages reached and people arriving. Newest first.",
+    "filtre": "Show",
+    "tout": "Everything",
+    "aucune": "Nothing recorded here yet."
+  },
+  "personnes": {
+    "titre": "Contributors",
+    "metaDescription": "Everyone on a project or with an attempt in the register, in order of arrival: GitHub @handle, role, decisions made and accepted solutions.",
+    "intro": "Everyone is listed in order of arrival, with their GitHub @handle, their projects, their role, the decisions they made and their accepted solutions. No points, no ranking.",
+    "role": "{role} on {projet}",
+    "depuis": "Since {date}",
+    "decisions": {
+      "zero": "No decisions",
+      "un": "1 decision",
+      "plusieurs": "{n} decisions"
+    },
+    "activite": "Activity on their projects over 30 days",
+    "regles": {
+      "zero": "No accepted solution",
+      "un": "1 accepted solution",
+      "plusieurs": "{n} accepted solutions"
+    },
+    "essais": {
+      "zero": "No attempts",
+      "un": "1 attempt in the register",
+      "plusieurs": "{n} attempts in the register"
+    },
+    "sansProjet": "Not on a project yet"
+  },
+  "projet": {
+    "filAriane": "Breadcrumb",
+    "quiTitre": "Who's on it, who does what",
+    "decisionsPrises": {
+      "zero": "no decisions here",
+      "un": "1 decision here",
+      "plusieurs": "{n} decisions here"
+    },
+    "etapesTitre": "Where the project stands",
+    "suspens": "Waiting on: {question}.",
+    "journalTitre": "Decisions and changes of course",
+    "journalVide": "No decisions specific to this project yet.",
+    "concretTitre": "The details",
+    "concretIntro": "The charter as written, the engine's verdicts and the instructions to give your agent.",
+    "verdictsTitre": "Charter and verdicts",
+    "sansVerdicts": "No verdicts yet: the challenge isn't open to submissions.",
+    "agentTitre": "Instructions for your agent",
+    "agentTexte": "A preview of what you'll tell your agent. You can use it once the repository is public.",
+    "agentBouton": "See the instructions",
+    "sansDefi": "This project doesn't have a measurable challenge yet."
+  },
+  "projets": {
+    "titre": "Projects",
+    "metaDescription": "The {name} projects: where they stand, who's on them, what was decided."
+  },
+  "rejoindre": {
+    "titre": "Join {projet}",
+    "pasEncore": "You can't sign up yet: the repository isn't public.",
+    "comment": "Once it is, you'll join with your GitHub @handle. Your name will then show up among the project's people, along with what you do there.",
+    "dejaTitre": "What you can do now",
+    "lireCharte": "Read the project's charter",
+    "preparer": "Get your agent ready with the instructions",
+    "fermer": "Close",
+    "fermerAide": "Esc closes this panel too.",
+    "ouvert": "The repository is public. To join this project, send the request through the GitHub form: your @handle will be added to the project's people, publicly.",
+    "formulaire": "Open the “Join” form on GitHub",
+    "soumettre": "Read how to submit a rule"
+  },
+  "principePage": {
+    "metaDescription": "The {name} principle: a rule only gets through if nobody loses out, then people decide. How it works, and what we've learned so far."
+  },
+  "pied": {
+    "releve": "Reading taken {date}. The site rebuilds whenever the repository changes.",
+    "plan": "Site map",
+    "tousProjets": "All projects",
+    "toutesNouvelles": "All news",
+    "flux": "Atom feed",
+    "liens": "Follow {name}",
+    "fluxIcone": "Atom feed of the news",
+    "copyright": "© {annee} {name}",
+    "parQui": "A project by"
+  }
+}

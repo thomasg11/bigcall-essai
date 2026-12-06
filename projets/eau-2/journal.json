@@ -1,0 +1,32 @@
+{
+  "nouvelles": [
+    {
+      "date": "2026-12-04",
+      "ordre": 7,
+      "type": "etape",
+      "qui": null,
+      "titre": {
+        "fr": "Eau 2 : la mesure reste à choisir.",
+        "en": "Water 2: the measure is still to be chosen."
+      },
+      "detail": {
+        "fr": "Si l'on compte l'eau qui manque aux foyers, comme pour Énergie, la règle de référence ne gagne plus aucun essai (0 sur 40). La charte attend une décision.",
+        "en": "If we count the water households go without, as Energy does, the reference rule no longer wins a single run (0 out of 40). The charter is waiting on a decision."
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "ordre": 9,
+      "type": "decision",
+      "qui": "tom06700",
+      "titre": {
+        "fr": "Décidé : Eau 2 garde comme mesure les jours critiques du pire épisode.",
+        "en": "Decided: Water 2 keeps the number of critical days in the worst episode as its measure."
+      },
+      "detail": {
+        "fr": "Si l'on comptait l'eau qui manque aux foyers, la règle de référence ne ferait pas mieux que le témoin : au plus fort de la sécheresse, elle ne change rien pour les foyers, et personne ne pourrait réussir. Le pire épisode compte une vingtaine de jours critiques, assez pour progresser par étapes. Chaque projet prend la mesure qui convient à son problème.",
+        "en": "Counting the water households go without, the reference rule would do no better than the challenge's starting rule: at the height of the drought it changes nothing for households, so nobody could succeed. The worst episode has around twenty critical days, enough room to improve step by step. Each project uses the measure that fits its problem."
+      }
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+# Contrôle « site » : publie le site statique (web/, Next.js en export statique) sur GitHub Pages
+# (docs-brain/specs/etape-github.md, 5.8 et 10).
+#
+# Déclenché par un changement de la branche principale, et explicitement par les contrôles « jugement » et
+# « rejoindre » (`workflow_dispatch`) : une écriture faite avec le jeton d'un contrôle ne déclenche aucun
+# autre contrôle, sauf `workflow_dispatch`. Le registre vient de la branche de données `registre`.
+# Jamais de `cache:` (ni `actions/cache`) dans ce contrôle : un cache rempli par une pull request pourrait
+# être relu par une tâche qui a des droits.
+# ÉCRIT, NON ÉPROUVÉ : voir docs/mise-en-place-github.md.
+
+name: site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  construire:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    env:
+      DEPOT: ${{ github.repository }}
+      SERVEUR: ${{ github.server_url }}
+      # --- À ALIGNER AVEC web/README-construction.md : variables de construction du site -------------
+      BASE_PATH: /${{ github.event.repository.name }}
+      BIGCALL_DEPOT: ${{ github.server_url }}/${{ github.repository }}
+      BIGCALL_REGISTRE: ../resultats
+      # --- fin des variables à aligner -------------------------------------------------------------
+    steps:
+      - name: Code de la branche principale
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5.1.0
+        with:
+          persist-credentials: false
+
+      # BIGCALL_REGISTRE (../resultats depuis web/) = $GITHUB_WORKSPACE/resultats : le registre de chaque
+      # défi, et `participants/` écrit par le contrôle « rejoindre » à la racine de la branche de données.
+      - name: Registre et participants (branche de données) copiés dans resultats/
+        run: |
+          git clone --quiet --depth 1 --branch registre --single-branch "$SERVEUR/$DEPOT.git" "$RUNNER_TEMP/donnees"
+          mkdir -p "$GITHUB_WORKSPACE/resultats"
+          if [ -d "$RUNNER_TEMP/donnees/resultats" ]; then
+            cp -R "$RUNNER_TEMP/donnees/resultats/." "$GITHUB_WORKSPACE/resultats/"
+          fi
+          python3 -m controle participants --donnees "$RUNNER_TEMP/donnees" --cible "$GITHUB_WORKSPACE/resultats" --projets "$GITHUB_WORKSPACE/projets"
+
+      - name: Données de la page des résultats
+        run: python3 -m moteur page
+
+      - name: Node
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444  # v5.0.0
+        with:
+          node-version: "22"
+
+      - name: Dépendances du site
+        working-directory: web
+        run: npm ci
+
+      - name: Construction (export statique)
+        working-directory: web
+        run: npm run build
+
+      - name: Site en pièce jointe pour Pages
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b  # v4.0.0
+        with:
+          path: web/out
+
+  deployer:
+    needs: construire
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - name: Publication sur GitHub Pages
+        id: deploiement
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e  # v4.0.5

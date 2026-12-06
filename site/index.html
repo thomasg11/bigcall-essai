@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Résultats des défis — Laboratoire ouvert</title>
+<meta name="description" content="Constat public des règles soumises aux défis fictifs du laboratoire ouvert.">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller aux résultats</a>
+<p class="avertissement">Défis fictifs. Aucun résultat n'est un conseil pour un réseau réel.</p>
+<header class="night">
+  <div class="wrap bandeau">
+    <p class="brand">Laboratoire <span class="brand-accent">ouvert</span></p>
+    <p class="bandeau-objet">Constat public des verdicts</p>
+  </div>
+  <div class="wrap tete">
+    <h1>Résultats des défis</h1>
+    <p class="intro">Chaque règle soumise est rejouée face à la référence du défi. Cette page montre le constat,
+      zone par zone&nbsp;: qui gagne, qui perd, de combien. Elle ne classe personne. Une règle conforme à la charte
+      n'est pas retenue pour autant&nbsp;: ce sont des personnes qui décident ensuite, par un vote.</p>
+    <nav id="sommaire" aria-label="Défis" hidden></nav>
+  </div>
+</header>
+<main id="contenu" class="paper" tabindex="-1">
+  <div class="wrap">
+    <noscript><p class="etat">Cette page a besoin de JavaScript pour lire les résultats (donnees.json).
+      Activez-le, ou ouvrez donnees.json directement.</p></noscript>
+    <p id="etat" class="etat" role="status">Chargement des résultats…</p>
+  </div>
+</main>
+<footer class="night">
+  <div class="wrap pied">
+    <p>Données produites par <code>python3 -m moteur page</code> à partir des seuls verdicts publics.</p>
+    <p>Les étages caché et de réserve ne publient aucun chiffre.</p>
+  </div>
+</footer>
+</body>
+</html>

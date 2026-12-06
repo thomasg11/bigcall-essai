@@ -1,0 +1,211 @@
+/* Le tableau de bord : accroche et compteurs, cartes de projets, graphiques, nouvelles, personnes, principe.
+   Les graphiques sont des SVG dessinés dans les composants ; ici, leurs traits et leur mouvement. */
+
+/* --- accroche et compteurs ----------------------------------------------------------------------- */
+.hero { padding-block: clamp(2.5rem, 7vw, 5rem) clamp(1rem, 3vw, 2rem); }
+.hero-grille { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 3rem 4rem; align-items: end; }
+.hero-texte { display: grid; gap: 1.5rem; }
+.accroche { font-size: clamp(3rem, 7.2vw, 6rem); line-height: .95; letter-spacing: -.02em; }
+.accroche-ligne { display: block; }
+.avertissement-discret { color: var(--texte-2); font-size: .9375rem; }
+.cadran { border: 1px solid var(--trait-fort); border-radius: var(--rayon); background: var(--plaque); padding: 1.5rem; }
+.compteurs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.compteur { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: .5rem; padding-inline: 1rem; }
+.compteur:first-child { padding-left: 0; }
+.compteur + .compteur { border-left: 1px solid var(--trait); }
+.compteur-libelle { color: var(--texte-2); font-size: .9375rem; line-height: 1.3; }
+.compteur-valeur { font-family: var(--police-releve); font-weight: 700; font-size: clamp(3rem, 5.5vw, 4.5rem); line-height: 1; }
+.tambours { display: inline-flex; }
+.tambour { display: inline-block; height: 1em; overflow: hidden; }
+.tambour-zero { color: var(--texte-3); }
+.tambour-bande { display: flex; flex-direction: column; transform: translateY(calc(var(--chiffre) * -1em)); }
+.tambour-bande > span { height: 1em; line-height: 1; }
+
+/* --- traits communs aux graphiques --------------------------------------------------------------- */
+.graphique-titre { color: var(--texte-2); font-size: .9375rem; font-weight: 600; }
+.regle { stroke: var(--trait-fort); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.graduation { stroke: var(--trait-fort); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.graduation-forte { stroke: var(--texte-3); }
+.aiguille { fill: var(--signal); stroke: var(--signal); stroke-width: 2; }
+
+/* --- jauge des étapes ---------------------------------------------------------------------------- */
+.jauge { display: grid; gap: .5rem; }
+.jauge-position { font-family: var(--police-releve); font-weight: 700; font-size: 1.25rem; line-height: 1.25; }
+.jauge-svg { width: 100%; height: auto; display: block; overflow: visible; }
+.repere { stroke: var(--trait-fort); stroke-width: 2; }
+.repere-franchi { stroke: var(--texte); }
+.jauge-parcouru { stroke: var(--texte); stroke-width: 3; transform-box: fill-box; transform-origin: left center; }
+.jauge:not(.jauge-detail) .jauge-etapes { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.jauge-etapes { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .5rem; }
+.jauge-etape { text-align: center; color: var(--texte-3); font-size: .875rem; line-height: 1.3; }
+.jauge-etape-franchie { color: var(--texte-2); }
+.jauge-etape-courante { color: var(--signal); font-weight: 600; }
+
+/* --- activité sur 30 jours ----------------------------------------------------------------------- */
+.activite { display: grid; gap: .5rem; align-content: start; }
+.activite-svg { width: 100%; height: 3.5rem; display: block; }
+.activite-grande .activite-svg { height: 6rem; }
+.barre { fill: var(--texte-2); transform-box: fill-box; transform-origin: bottom; }
+.barre-signal { fill: var(--signal); }
+.activite-resume { color: var(--texte-2); font-size: .875rem; }
+.activite-axe { display: flex; justify-content: space-between; margin-top: -.25rem; color: var(--texte-3); font-size: .8125rem; }
+
+/* --- cartes de projets --------------------------------------------------------------------------- */
+.cartes { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 32rem), 1fr)); gap: 1.5rem; }
+.cartes > li { display: flex; }
+/* Accueil : la rangée. Deux cartes entières à 1280 px ; à partir de trois, l'amorce de la suivante dépasse
+   pour signaler la suite. Défilement natif (glisser, molette, Tab), accroché aux cartes. La marge
+   intérieure de 6 px laisse la place aux équerres du survol et au focus : rien n'est rogné. */
+.cartes-rangee { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc((100% - 1.5rem) / 2);
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 6px;
+  padding: 6px; margin: -6px; scrollbar-width: thin; scrollbar-color: var(--trait-fort) transparent; }
+.cartes-rangee > li { scroll-snap-align: start; }
+.cartes-rangee:has(> li:nth-child(3)) { grid-auto-columns: calc((100% - 3rem) / 2.25); }
+.rangee-tete { max-width: none; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem; }
+.rangee-tete > div:first-child { display: grid; gap: .75rem; max-width: 48rem; }
+.rangee-outils { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
+.rangee-fleches { display: flex; gap: .5rem; }
+.rangee-fleche { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 1px solid var(--trait-fort);
+  border-radius: var(--rayon); background: transparent; color: var(--texte); cursor: pointer; }
+.rangee-fleche:hover:not(:disabled) { border-color: var(--texte-3); background: var(--plaque-2); }
+.rangee-fleche:disabled { color: var(--texte-3); border-color: var(--trait); cursor: default; }
+.rangee-fleche path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.rangee-tous { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; }
+.carte { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1.5rem; padding: clamp(1.25rem, 2.5vw, 2rem);
+  background: var(--plaque); border: 1px solid var(--trait-fort); border-radius: var(--rayon); }
+.carte-tete { display: grid; gap: .5rem; }
+.carte-tete h3 { font-family: var(--police-releve); font-weight: 700; font-size: clamp(1.75rem, 3vw, 2.25rem); line-height: 1.05; }
+.carte-resume { color: var(--texte-2); max-width: 56ch; }
+.carte-releves { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--trait); }
+.carte-personnes { display: grid; gap: .75rem; align-content: start; }
+.carte-chiffre { color: var(--texte-2); font-size: .9375rem; font-weight: 600; }
+.carte-qui, .personnes, .equipe { list-style: none; padding: 0; display: grid; gap: .75rem; }
+.carte-qui li { display: flex; align-items: center; gap: .625rem; }
+.carte-qui li > span { display: grid; line-height: 1.3; }
+.carte-role { color: var(--texte-2); font-size: .875rem; }
+.carte-derniere { padding-top: 1.25rem; border-top: 1px solid var(--trait); display: grid; gap: .25rem; }
+.carte-derniere-libelle { display: flex; gap: 1rem; color: var(--texte-2); font-size: .875rem; font-weight: 600; }
+.carte-derniere-libelle time { font-weight: 400; }
+.carte-derniere-texte { font-size: 1.0625rem; }
+.carte-actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: .75rem; }
+.arobase { font-weight: 600; overflow-wrap: anywhere; }
+.arobase-lien { color: inherit; text-decoration: underline 1px var(--trait-fort); text-underline-offset: .25em; }
+.arobase-lien:hover { text-decoration-color: currentColor; }
+
+/* --- monogramme ---------------------------------------------------------------------------------- */
+.monogramme { flex: none; }
+.monogramme-fond { fill: var(--plaque-2); stroke: var(--trait-fort); stroke-width: 1; }
+.monogramme-cran { stroke: var(--texte-3); stroke-width: 1; }
+.monogramme-lettres { fill: var(--texte); font-family: var(--police-releve); font-weight: 700; font-size: 13px; }
+
+/* --- nouvelles et personnes ---------------------------------------------------------------------- */
+.recents { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 3rem 5rem; padding-block: var(--espace-section); }
+.recents h2 { margin-bottom: 1.25rem; }
+.fil { list-style: none; padding: 0; }
+h2 + .fil { margin-top: 1.5rem; }
+.fil > li { border-top: 1px solid var(--trait); }
+.fil > li:last-child { border-bottom: 1px solid var(--trait); }
+.nouvelle { display: grid; gap: .375rem; padding-block: 1.125rem; }
+.nouvelle-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; color: var(--texte-2); font-size: .875rem; }
+.nouvelle-meta a { display: inline-flex; align-items: center; min-height: 2.75rem; margin-block: -.875rem; }
+.nouvelle-type { display: inline-flex; align-items: baseline; gap: .5rem; font-weight: 600; }
+.nouvelle-type::before { content: ""; width: .5rem; height: .5rem; border: 1px solid var(--texte-3); translate: 0 -.05em; }
+.nouvelle-decision .nouvelle-type, .nouvelle-cap .nouvelle-type { color: var(--signal); }
+.nouvelle-decision .nouvelle-type::before { background: var(--signal); border-color: var(--signal); }
+.nouvelle-cap .nouvelle-type::before { border-color: var(--signal); }
+.nouvelle-titre { font-size: 1.125rem; font-weight: 500; line-height: 1.4; max-width: var(--mesure); }
+.nouvelle-detail { color: var(--texte-2); max-width: var(--mesure); }
+.nouvelle-qui { color: var(--texte-2); font-size: .875rem; }
+.personne { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; }
+.personne-corps { display: grid; gap: .375rem; flex: 1 1 14rem; }
+.personne-nom { font-size: 1.125rem; }
+.personne-roles { list-style: none; padding: 0; color: var(--texte-2); }
+.personne-roles li::first-letter, .equipe-role::first-letter { text-transform: uppercase; }
+.personne-releve { display: flex; flex-wrap: wrap; gap: .25rem 1rem; color: var(--texte-2); font-size: .875rem; }
+.personne-decisions { color: var(--texte); font-weight: 600; }
+.personnes-page > li { padding-block: 1.5rem; border-top: 1px solid var(--trait); }
+.personnes-page .activite { flex: 1 1 18rem; max-width: 26rem; }
+
+/* --- pages : nouvelles (filtre sans JavaScript), projet ------------------------------------------- */
+.filtres { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-bottom: 2rem; }
+.filtres-libelle { color: var(--texte-2); font-size: .9375rem; }
+.filtres ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.filtres a { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: 0 .875rem; border: 1px solid var(--trait-fort);
+  border-radius: 4px; text-decoration: none; font-weight: 500; }
+.filtres a:hover { border-color: var(--texte-2); }
+.filtres-nombre { font-family: var(--police-releve); font-weight: 700; color: var(--texte-2); }
+.vue-filtre { display: none; scroll-margin-top: 1rem; }
+.vue-defaut, .vue-filtre:target { display: block; }
+.vues:has(.vue-filtre:target) .vue-defaut:not(:target) { display: none; }
+.vue-titre { font-size: 1.25rem; margin-bottom: 1rem; }
+.ariane ol { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; color: var(--texte-2); margin-bottom: 1.5rem; }
+.ariane li + li::before { content: "/"; margin-right: .5rem; color: var(--texte-3); }
+.ariane a { display: inline-flex; align-items: center; min-height: 2.75rem; margin-block: -.75rem; }
+.equipe { grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+.equipe-membre { display: flex; gap: 1rem; align-items: flex-start; }
+.equipe-role { color: var(--texte-2); }
+.agent-ligne { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem 3rem; }
+.agent-ligne h2 { margin-bottom: .75rem; }
+.concret-tete { padding-bottom: 0; }
+.concret-tete .section-tete { margin-bottom: 0; }
+
+/* --- le principe et ce qu'on a appris ------------------------------------------------------------- */
+.principe-enonce { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 1rem 4rem; align-items: baseline; }
+.principe-texte { font-size: clamp(1.25rem, 2.2vw, 1.625rem); line-height: 1.45; max-width: 38em; }
+.temps { list-style: none; padding: 0; counter-reset: temps; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem 1.5rem; }
+.temps-un { counter-increment: temps; display: grid; grid-row: span 4; grid-template-rows: subgrid; align-content: start; row-gap: .5rem;
+  padding-top: 1rem; border-top: 2px solid var(--texte); }
+.temps-un::before { content: counter(temps); font-family: var(--police-releve); font-weight: 700; font-size: 2.5rem; line-height: 1; }
+.temps-un > p:not(.etiquette-attente) { color: var(--texte-2); }
+.temps-attente { border-top: 2px dashed var(--trait-fort); }
+.temps-attente::before { color: var(--texte-3); }
+.appris-grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 3rem 5rem; align-items: start; }
+.appris-texte { display: grid; gap: 1rem; }
+.appris-texte p { color: var(--texte-2); max-width: var(--mesure); }
+.appris-texte .appris-lecon { font-family: var(--police-releve); font-weight: 700; font-size: clamp(1.5rem, 2.8vw, 2rem); line-height: 1.2; color: var(--texte); }
+.comparaison { display: grid; gap: 1rem; }
+.comparaison dl { display: grid; }
+.comparaison-ligne { display: grid; gap: .25rem; padding-block: 1.25rem .5rem; border-top: 1px solid var(--trait); }
+.comparaison-ligne dt { color: var(--texte-2); }
+.releve { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .75rem; font-family: var(--police-releve); font-weight: 700; }
+.releve-avant, .releve-apres { font-size: clamp(2.5rem, 5vw, 3.5rem); line-height: 1; }
+.releve-avant { color: var(--texte-2); }
+.fleche { color: var(--texte-3); font-size: 1.5rem; }
+.releve-ecart { font-family: var(--police-texte); font-size: .9375rem; font-weight: 600; color: var(--texte-2); }
+.comparaison-pire .releve-apres, .comparaison-pire .releve-ecart { color: var(--signal); }
+.echelle-svg { width: 100%; height: auto; display: block; overflow: visible; }
+.echelle-chiffre { fill: var(--texte-2); font-family: var(--police-releve); font-weight: 700; font-size: 13px; }
+.echelle-avant { stroke: var(--texte-2); stroke-width: 2; }
+.echelle-ecart { stroke: var(--signal); stroke-width: 4; }
+.comparaison .aiguille { fill: var(--texte); stroke: var(--texte); }
+.comparaison-pire .aiguille { fill: var(--signal); stroke: var(--signal); }
+
+/* --- mouvement : seuls les graphiques bougent, et seulement si on ne demande pas moins de mouvement -- */
+@media (prefers-reduced-motion: no-preference) {
+  /* Aucun état « à zéro » n'est posé d'avance : sans déclenchement, chaque graphique reste à son état
+     final. Quand il entre à l'écran, .anime le rejoue depuis zéro (keyframes, état de départ pendant le délai). */
+  .anime .tambour-bande { animation: tambour 1.6s cubic-bezier(.22, 1, .36, 1) calc(var(--rang) * 140ms) backwards; }
+  .anime .barre { animation: barre .7s var(--ease) calc(var(--rang) * 20ms) backwards; }
+  .anime .jauge-parcouru { animation: parcouru 1s var(--ease) .1s backwards; }
+  .anime .aiguille { animation: aiguille 1.2s var(--ease) .25s backwards; }
+}
+@keyframes tambour { from { transform: translateY(0); } }
+@keyframes barre { from { transform: scaleY(0); } }
+@keyframes parcouru { from { transform: scaleX(0); } }
+@keyframes aiguille { from { translate: var(--depart) 0; } }
+
+@media (max-width: 960px) {
+  .cartes-rangee, .cartes-rangee:has(> li:nth-child(3)) { grid-auto-columns: 72%; }
+  .hero-grille, .recents, .appris-grille, .principe-enonce { grid-template-columns: 1fr; }
+  .temps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .cartes-rangee, .cartes-rangee:has(> li:nth-child(3)) { grid-auto-columns: 86%; }
+  .carte-releves { grid-template-columns: 1fr; }
+  .temps { grid-template-columns: 1fr; }
+  .compteur { padding-inline: .75rem; }
+  .compteur-libelle { font-size: .875rem; }
+  /* Trop étroit pour sept noms : la ligne « Étape n sur 7 » au-dessus de la règle les remplace à l'écran. */
+  .jauge-detail .jauge-etapes { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .carte-actions .bouton { flex: 1 1 auto; }
+}

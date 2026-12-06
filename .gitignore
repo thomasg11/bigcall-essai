@@ -1,0 +1,13 @@
+docs-brain/
+prive/
+/resultats/
+.venv/
+__pycache__/
+.superpowers/
+.pytest_cache/
+site/donnees.json
+web/node_modules/
+web/.next/
+web/out/
+web/next-env.d.ts
+web/*.tsbuildinfo

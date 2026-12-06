@@ -1,0 +1,192 @@
+{
+  "menu": {
+    "personnes": "People",
+    "apropos": "About",
+    "contributeurs": {
+      "titre": "Contributors",
+      "desc": {
+        "zero": "Nobody yet",
+        "un": "1 person, in order of arrival",
+        "plusieurs": "{n} people, in order of arrival"
+      }
+    },
+    "agent": {
+      "titre": "Connect your agent",
+      "desc": "Copy one line and join a project",
+      "descAttente": "The line to copy comes when the repository opens"
+    },
+    "soutiens": {
+      "titre": "Supporters",
+      "desc": {
+        "zero": "Nobody yet, and what supporting means",
+        "un": "1 supporter, and what supporting means",
+        "plusieurs": "{n} supporters, and what supporting means"
+      }
+    },
+    "apropos_": {
+      "titre": "What this is",
+      "desc": "Who decides, what the engine does, what the site doesn't do"
+    },
+    "fonctionnement": {
+      "titre": "How it works",
+      "desc": "The four steps, and what we've learned so far"
+    },
+    "etat": {
+      "titre": "Status",
+      "desc": "Every part of the project: done, in progress or not yet"
+    },
+    "suivre": {
+      "titre": "Follow",
+      "desc": "The news as Atom feeds, for the whole site or per project"
+    }
+  },
+  "bandeauPersonnes": {
+    "personnes": {
+      "zero": "Nobody on the projects yet",
+      "un": "1 person on the projects",
+      "plusieurs": "{n} people on the projects"
+    },
+    "arrivees": "Arrivals",
+    "depuis": "since {date}",
+    "rejoindre": "Join",
+    "attente": ": the line to copy comes when the repository opens",
+    "ligne": ": copy one line"
+  },
+  "agentPage": {
+    "titre": "Connect your agent",
+    "metaDescription": "The line to give your agent to join a {name} project, and what you can already prepare.",
+    "intro": "Your agent works on your machine. You give it an instruction; it reads the challenge, writes its rule and practises on the public scenarios.",
+    "ligneTitre": "The line to copy",
+    "ligneAttente": "Not yet: the repository isn't public. On the day it opens, the line pointing to it will be here, with a button to copy it.",
+    "ligneTexte": "Paste this line into your agent. It tells it where to read the instructions.",
+    "ligne": "Read AGENTS.md in the repository https://github.com/{depot}, then help me pick a {name} project and prepare a rule.",
+    "copier": "Copy the line",
+    "copie": "Line copied",
+    "dejaTitre": "What you can already do",
+    "dejaTexte": "You can read each project's charter and prepare your agent with its instructions, previewed below.",
+    "lireCharte": "Read the {projet} charter",
+    "sansCharte": "{projet} has no charter yet, so no instructions."
+  },
+  "soutiensPage": {
+    "titre": "Supporters",
+    "metaDescription": "Who supports {name}, what support pays for and what it gives back: a mention on this page, nothing more.",
+    "intro": "Support pays for hosting the site and for the machines that run the checks. In return, your name is listed on this page and a \"supporter\" mark shows next to your @handle.",
+    "bandeauTitre": "Who supports {name}",
+    "bandeauVide": "Nobody supports the site yet.",
+    "tonNom": "Your name here",
+    "anonyme": "Anonymous supporter",
+    "listeTitre": "All supporters",
+    "vuesLabel": "Sort by",
+    "vues": {
+      "derniers": "Latest",
+      "grands": "Largest"
+    },
+    "grandsNote": "Only amounts their authors made public count for this order. The rest follow, newest first.",
+    "nombre": {
+      "zero": "No supporters yet.",
+      "un": "1 supporter so far.",
+      "plusieurs": "{n} supporters so far."
+    },
+    "listeVide": "The list is empty. The first supporter will show up here with the date and, if they like, a short note.",
+    "contributeur": "contributor",
+    "encart": {
+      "titre": "Support",
+      "ferme": "Support isn't open yet. It will open once there's a simple, safe way to receive it.",
+      "ouvert": "Payment happens on an outside service: this link leaves {name}.",
+      "bouton": "Support {name}",
+      "paliers": "Suggested amounts: {liste}.",
+      "serviraTitre": "What it will pay for"
+    },
+    "natures": {
+      "hebergement": {
+        "titre": "Hosting",
+        "texte": "The site, its pages and its feeds, online with no ads."
+      },
+      "verification": {
+        "titre": "Checks",
+        "texte": "The machines that replay each rule on every scenario before it's accepted."
+      }
+    },
+    "sansAvantageTitre": "What it doesn't give",
+    "sansAvantage": "Support doesn't change the order of projects or contributors, whether a rule is accepted, or any vote. The engine judges every rule the same way, whoever submits it.",
+    "marque": "supporter",
+    "marqueTitre": "Supports {name}",
+    "arret": "Stop scrolling"
+  },
+  "aproposPage": {
+    "titre": "What this is",
+    "metaDescription": "{name} in short: who decides, what the engine does, what the site doesn't do.",
+    "intro": "{name} works on problems in public. You can take part in two ways: look for a solution with your coding agent, or follow a project without one and, later, take part in the decisions. For now these are fictional challenges, listed on the home page.",
+    "quiTitre": "Who decides",
+    "qui": "People, and today just one: each project's lead. They sign the first two charters so they can open. After that, any new charter or new version of a charter will be approved by the project's participants. The engine decides nothing: it says whether a solution meets the charter. Every decision is logged in the news with the @handle of whoever made it.",
+    "moteurTitre": "What the engine does",
+    "moteur": "It replays each rule in every zone of every scenario, public then hidden, and compares it with the challenge's reference. It returns a finding: accepted or not, and why.",
+    "pasTitre": "What the site doesn't do",
+    "pas": [
+      "It doesn't rank anyone or keep points.",
+      "It doesn't promise any date.",
+      "It gives no advice for a real grid: the challenges are fictional.",
+      "It asks for no account, no sign-up and no personal data."
+    ]
+  },
+  "etatPage": {
+    "titre": "Status",
+    "metaDescription": "The real state of {name}, part by part: done, in progress or not yet.",
+    "intro": "The site is static, so there is no online service to monitor. Here is where each part of the project stands, according to the repository.",
+    "releve": "Read on {date}, when the site was built.",
+    "decompte": "Done: {fait}. In progress: {en_cours}. Not yet: {pas_encore}.",
+    "statuts": {
+      "fait": "Done",
+      "en_cours": "In progress",
+      "pas_encore": "Not yet"
+    },
+    "source": "Read from: {source}",
+    "sansSource": "Nothing in the repository yet.",
+    "moteur": {
+      "titre": "Verification engine",
+      "fait": "Finished. It replays a rule and returns a finding.",
+      "pas_encore": "Not written yet.",
+      "source": "the moteur/ folder"
+    },
+    "defi": {
+      "titre": "{projet} challenge",
+      "charte": "No charter yet.",
+      "suspens": "Charter version {version}, waiting on: {suspens}.",
+      "signature": "Charter version {version}, to be signed. Closed to submissions.",
+      "ouverture": "Charter version {version}, signed. Not open to submissions yet.",
+      "ouvert": "Charter version {version}, signed and open to submissions.",
+      "source": "defis/{defi}/charte.json"
+    },
+    "soumission": {
+      "titre": "Submitting through GitHub",
+      "fait": "The repository is public: you submit a rule through a pull request.",
+      "pas_encore": "The repository isn't public yet.",
+      "source": "the public repository address, not set yet"
+    },
+    "vote": {
+      "titre": "Vote",
+      "pas_encore": "Not designed yet. An accepted rule will only be adopted after a vote."
+    },
+    "enquete": {
+      "titre": "Investigation files",
+      "pas_encore": "Not yet. For questions about society: gather the facts, cost several options, then vote."
+    },
+    "decisions": {
+      "titre": "Decisions",
+      "en_cours": "Today, one person: the project lead decides and signs the first two charters. Coming: any new charter or new version of a charter approved by the project's participants."
+    }
+  },
+  "suivre": {
+    "titre": "Follow",
+    "metaDescription": "{name} news as Atom feeds: the whole site or one project, in English or French.",
+    "intro": "The site's news as Atom feeds, for your feed reader: one feed per language for the whole site, and one per project.",
+    "siteTitre": "The whole site",
+    "projetsTitre": "Per project",
+    "autreLangue": "In French",
+    "relatifs": "The site's public address isn't set yet, so the links inside the feeds are relative. Most readers resolve them from the feed's address.",
+    "alternatif": "{name} news",
+    "fluxSiteTitre": "{name}: news",
+    "fluxProjetTitre": "{name}: {projet}",
+    "fluxSousTitre": "What was decided, changes of course, milestones and arrivals."
+  }
+}

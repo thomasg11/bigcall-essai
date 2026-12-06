@@ -1,0 +1,84 @@
+/* Schémas des problèmes (page d'un projet). Trait plus chaleureux que les jauges : extrémités arrondies,
+   formes simples. Le jaune (--signal) ne marque que ce qui manque. L'état fixe, sans animation, est
+   lisible à lui seul : c'est le moment difficile (vague de froid, sécheresse). Avec animation, une boucle
+   lente rejoue le temps calme puis la difficulté. */
+:root { --eau: #2b3c46; --eau-trait: #6f8996; }
+
+.schema-figure { display: grid; gap: .75rem; margin: 0; align-self: center; }
+.schema { width: 100%; height: auto; display: block; overflow: visible; }
+.schema path, .schema rect, .schema circle, .schema line { fill: none; stroke: var(--texte-2); stroke-width: 2.5;
+  stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.schema text { fill: var(--texte-2); stroke: none; font-family: var(--police-texte); font-size: 13px; }
+.schema .sc-nom { fill: var(--texte); font-family: var(--police-releve); font-weight: 700; font-size: 19px; }
+.schema .sc-etiquette { fill: var(--texte); font-size: 14px; font-weight: 600; }
+.schema .sc-petit { fill: var(--texte-2); font-size: 12.5px; }
+.schema .sc-cadre { stroke: var(--trait-fort); stroke-width: 1.5; stroke-dasharray: 2 7; }
+.schema .sc-fil { stroke: var(--trait-fort); stroke-width: 3; }
+.schema .sc-courant { stroke: var(--texte); stroke-width: 4; stroke-dasharray: .1 16; }
+.schema .sc-plafond { stroke: var(--texte); stroke-width: 3.5; }
+.schema .sc-maison-manque { fill: var(--signal); stroke: var(--signal); }
+.schema .sc-soleil circle, .schema .sc-soleil line, .schema .sc-secheresse circle, .schema .sc-secheresse line { stroke: var(--texte); }
+.schema .sc-froid path { stroke: var(--texte-3); stroke-width: 2; }
+.schema .sc-batterie rect { stroke: var(--texte); }
+.schema .sc-batterie .sc-niveau { fill: var(--texte-2); stroke: none; }
+.schema .sc-eau { fill: var(--eau); stroke: none; }
+.schema .sc-cuve { stroke: var(--texte); stroke-width: 3; }
+.schema .sc-riviere { stroke: var(--eau-trait); stroke-width: 3; }
+.schema .sc-nuage { stroke: var(--texte); }
+.schema .sc-pluie { stroke: var(--eau-trait); }
+.schema .sc-fleche { stroke: var(--trait-fort); stroke-width: 3; }
+
+/* État fixe : la difficulté. Énergie : froid présent, soleil faible, batterie basse. Eau 2 : sécheresse,
+   réservoirs bas, tampon à moitié, l'eau remonte du tampon. */
+.sc-soleil { opacity: .4; }
+.sc-niveau, .sc-eau { transform-box: fill-box; transform-origin: center bottom; }
+.sc-niveau { transform: scaleY(.18); }
+.sc-crue, .sc-descend { opacity: 0; }
+.sc-eau-a { transform: scaleY(.38); }
+.sc-eau-b { transform: scaleY(.22); }
+.sc-eau-tampon { transform: scaleY(.5); }
+
+.schema-legende { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1.5rem; color: var(--texte-2); font-size: .9375rem; }
+.schema-cle { display: inline-flex; align-items: center; gap: .5rem; }
+.schema-pastille { width: .875rem; height: .875rem; border-radius: 3px; background: var(--signal); }
+.schema-texte summary { display: inline-flex; align-items: center; min-height: 2.75rem; margin-block: -.625rem; cursor: pointer;
+  color: var(--texte); text-decoration: underline 1px; text-underline-offset: .3em; }
+.schema-texte p { max-width: var(--mesure); margin-top: .5rem; color: var(--texte); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .schema .sc-courant { animation: sc-courant 2.4s linear infinite; }
+  .schema-energie .sc-froid { animation: sc-froid 16s ease-in-out infinite; }
+  .schema-energie .sc-soleil { animation: sc-soleil 16s ease-in-out infinite; }
+  .schema-energie .sc-niveau { animation: sc-batterie 16s ease-in-out infinite; }
+  .schema .sc-maison-manque { animation: sc-manque 16s ease-in-out infinite; }
+  .schema-eau .sc-maison-manque { animation-duration: 18s; }
+  .schema-eau .sc-crue, .schema-eau .sc-descend { animation: sc-crue 18s ease-in-out infinite; }
+  .schema-eau .sc-secheresse, .schema-eau .sc-remonte { animation: sc-seche 18s ease-in-out infinite; }
+  .schema-eau .sc-eau-a { animation: sc-eau-a 18s ease-in-out infinite; }
+  .schema-eau .sc-eau-b { animation: sc-eau-b 18s ease-in-out infinite; }
+  .schema-eau .sc-eau-tampon { animation: sc-tampon 18s ease-in-out infinite; }
+}
+/* La boucle COMMENCE par la difficulté (0 %, identique à l'état fixe), la tient environ un tiers du cycle,
+   passe au calme, puis revient à la difficulté à la fin : au chargement, le problème se voit tout de suite. */
+@keyframes sc-courant { to { stroke-dashoffset: -32; } }
+@keyframes sc-froid { 0%, 30% { opacity: 1; } 40%, 64% { opacity: 0; } 74%, 100% { opacity: 1; } }
+@keyframes sc-soleil { 0%, 30% { opacity: .4; } 40%, 64% { opacity: 1; } 74%, 100% { opacity: .4; } }
+@keyframes sc-batterie { 0%, 30% { transform: scaleY(.18); } 44%, 64% { transform: scaleY(.75); } 80% { transform: scaleY(.45); } 92%, 100% { transform: scaleY(.18); } }
+@keyframes sc-manque {
+  0%, 32% { fill: var(--signal); stroke: var(--signal); }
+  40%, 84% { fill: transparent; stroke: var(--texte-2); }
+  92%, 100% { fill: var(--signal); stroke: var(--signal); }
+}
+@keyframes sc-crue { 0%, 30% { opacity: 0; } 38%, 78% { opacity: 1; } 86%, 100% { opacity: 0; } }
+@keyframes sc-seche { 0%, 30% { opacity: 1; } 38%, 78% { opacity: 0; } 86%, 100% { opacity: 1; } }
+@keyframes sc-eau-a { 0%, 30% { transform: scaleY(.38); } 50% { transform: scaleY(.8); } 62%, 72% { transform: scaleY(1); } 100% { transform: scaleY(.38); } }
+@keyframes sc-eau-b { 0%, 30% { transform: scaleY(.22); } 50% { transform: scaleY(.8); } 62%, 72% { transform: scaleY(1); } 100% { transform: scaleY(.22); } }
+@keyframes sc-tampon { 0%, 30% { transform: scaleY(.5); } 40% { transform: scaleY(.1); } 66%, 76% { transform: scaleY(1); } 100% { transform: scaleY(.5); } }
+
+/* Sur téléphone, le schéma fait environ 350 px de large : on grossit son texte pour qu'il reste lisible. */
+@media (max-width: 640px) {
+  .schema text { font-size: 18px; }
+  .schema .sc-nom { font-size: 26px; }
+  .schema .sc-etiquette { font-size: 18px; }
+  .schema .sc-petit { font-size: 17px; }
+}

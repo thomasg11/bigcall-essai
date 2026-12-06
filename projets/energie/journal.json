@@ -1,0 +1,32 @@
+{
+  "nouvelles": [
+    {
+      "date": "2026-12-04",
+      "ordre": 3,
+      "type": "decision",
+      "qui": "tom06700",
+      "titre": {
+        "fr": "Décidé : tous les foyers sont servis avant toute activité.",
+        "en": "Decided: every household is served before any business activity."
+      },
+      "detail": {
+        "fr": "Dans les deux quartiers, le simulateur suit maintenant l'ordre de la charte : les foyers d'abord, l'activité ensuite.",
+        "en": "In both neighbourhoods, the simulator now follows the charter's order: households first, then activity."
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "ordre": 6,
+      "type": "decision",
+      "qui": "tom06700",
+      "titre": {
+        "fr": "Décidé : Énergie compte l'énergie qui manque aux foyers.",
+        "en": "Decided: Energy now counts the energy households go without."
+      },
+      "detail": {
+        "fr": "La charte passe en version 2. Compter des jours critiques laissait trop peu d'écart pour départager deux règles.",
+        "en": "The charter moves to version 2. Counting critical days left too little room to tell two rules apart."
+      }
+    }
+  ]
+}
